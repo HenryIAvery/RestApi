@@ -21,9 +21,11 @@ public static class Respuestas
         {
             return Results.Conflict(new { error = ex.Message });            // 409
         }
-        catch (UnauthorizedAccessException)   // no tiene permiso para esa acción
+        catch (UnauthorizedAccessException ex) // no tiene permiso para esa acción
         {
-            return Results.Forbid();                                        // 403
+            return Results.Json(
+                new { error = ex.Message },
+                statusCode: StatusCodes.Status403Forbidden);                // 403
         }
     }
 }

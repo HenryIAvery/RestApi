@@ -1,0 +1,62 @@
+<div class="admin-wrap">
+  <header class="admin-cabecera">
+    <h1>Administrar carta</h1>
+    <div class="admin-acciones">
+      <button type="button" routerLink="/admin/platos/nuevo">+ Nuevo plato</button>
+      <button type="button" class="btn-secundario" [disabled]="cargando()" (click)="cargar()">
+        {{ cargando() ? 'Cargando…' : 'Recargar' }}
+      </button>
+    </div>
+  </header>
+
+  @if (error()) {
+    <p class="alerta-error" role="alert">{{ error() }}</p>
+  }
+
+  <section class="card tabla-card">
+    <div class="tabla-scroll">
+      <table class="tabla-platos">
+        <thead>
+          <tr>
+            <th>Plato</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th class="col-acciones">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of lista(); track p.id) {
+            <tr>
+              <td>
+                <strong class="plato-nombre">{{ p.nombre }}</strong>
+                @if (p.descripcion) {
+                  <span class="plato-desc">{{ p.descripcion }}</span>
+                }
+              </td>
+              <td>{{ p.categoria }}</td>
+              <td class="plato-precio">{{ p.precio | currency }}</td>
+              <td class="celda-acciones">
+                <button
+                  type="button"
+                  class="btn-secundario btn-sm"
+                  [routerLink]="['/admin/platos', p.id]"
+                >
+                  Editar
+                </button>
+                <button type="button" class="btn-peligro btn-sm" (click)="eliminar(p)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="vacio">
+                {{ cargando() ? 'Cargando platos…' : 'No hay platos registrados en la carta.' }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

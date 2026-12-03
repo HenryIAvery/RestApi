@@ -1,6 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-
-namespace RestApi.Entidades
+﻿namespace RestApi.Entidades
 {
     public class Mesa
     {

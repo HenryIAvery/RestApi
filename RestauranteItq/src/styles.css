@@ -1,1 +1,132 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg-principal: #18171a;
+  --bg-secundario: #201e22;
+  --surface: #262429;
+  --surface-elevated: #2f2c33;
+  --border: #3d3842;
+  --border-suave: #302c34;
+
+  --vino: #7c2338;
+  --vino-hover: #962c45;
+  --vino-suave: rgba(124, 35, 56, 0.22);
+
+  --texto-principal: #f0ece9;
+  --texto-secundario: #beb7bd;
+  --texto-suave: #928b92;
+
+  --error-bg: rgba(168, 46, 62, 0.18);
+  --error-border: #b84252;
+  --error-texto: #f5b8bf;
+
+  --radio: 8px;
+  --sombra: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-align: center;
+  color: var(--texto-principal);
+  margin: 0 0 28px;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  background: var(--vino);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: var(--vino);
+  border: 1px solid var(--vino);
+  border-radius: 6px;
+  color: var(--texto-principal);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--vino-hover);
+  border-color: var(--vino-hover);
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+  color: var(--texto-principal);
+}
+
+.btn-secundario:hover:not(:disabled) {
+  background: #3a3640;
+  border-color: #544e5b;
+}
+
+.btn-peligro {
+  background: transparent;
+  border-color: var(--vino);
+  color: #e8b4bf;
+}
+
+.btn-peligro:hover:not(:disabled) {
+  background: var(--vino-suave);
+  border-color: var(--vino-hover);
+  color: var(--texto-principal);
+}

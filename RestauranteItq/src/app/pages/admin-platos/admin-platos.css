@@ -1,0 +1,110 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 44px 6%;
+}
+
+.admin-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.admin-cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.admin-acciones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.alerta-error {
+  padding: 12px 18px;
+  margin: 0 0 22px;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 6px;
+  color: var(--error-texto);
+  text-align: center;
+  font-weight: 500;
+}
+
+.tabla-card {
+  padding: 20px 24px;
+  border-top: 3px solid var(--vino);
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+.tabla-platos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+
+.tabla-platos th,
+.tabla-platos td {
+  padding: 13px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-suave);
+  vertical-align: middle;
+}
+
+.tabla-platos th {
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.tabla-platos tbody tr:hover {
+  background: var(--surface-elevated);
+}
+
+.plato-nombre {
+  display: block;
+  color: var(--texto-principal);
+}
+
+.plato-desc {
+  display: block;
+  margin-top: 2px;
+  color: var(--texto-suave);
+  font-size: 0.86rem;
+}
+
+.plato-precio {
+  color: #e6c6b8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.col-acciones,
+.celda-acciones {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.celda-acciones button + button {
+  margin-left: 8px;
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 0.86rem;
+}
+
+.vacio {
+  text-align: center !important;
+  color: var(--texto-suave);
+  padding: 28px 0 !important;
+  font-style: italic;
+}

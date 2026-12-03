@@ -33,11 +33,7 @@ builder.Services.AddAuthorizationBuilder()
         p => p.RequireRole(Roles.Administrador))
     .AddPolicy("Personal",
         p => p.RequireRole(Roles.Administrador,
-                           Roles.Mesero, Roles.Cocina))
-    .AddPolicy("Mesero",
-        p => p.RequireRole(Roles.Mesero))
-    .AddPolicy("Cocina",
-        p => p.RequireRole(Roles.Cocina));
+                           Roles.Mesero, Roles.Cocina));
 
 // Configuración de JWT
 var jwt = builder.Configuration.GetSection("Jwt");
@@ -66,13 +62,9 @@ builder.Services
     });
 
 builder.Services.AddCors(o =>
-
-      o.AddPolicy("Angular", p => p
-
+    o.AddPolicy("Angular", p => p
         .WithOrigins("http://localhost:4200")
-
         .AllowAnyHeader()
-
         .AllowAnyMethod()));
 
 var app = builder.Build();
@@ -86,9 +78,6 @@ app.UseAuthorization();    // ¿qué puedes hacer? → 403
 
 // ENDPOINTS DE LOGIN / AUTH
 app.MapAuthEndpoints();
-
-// ENDPOINTS DE PRODUCTOS
-app.MapProductoEndpoints();
 
 // ENDPOINTS DE PLATOS
 app.MapPlatoEndpoints();

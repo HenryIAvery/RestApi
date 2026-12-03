@@ -1,22 +1,42 @@
-@import '../carta-p/carta-p.css';
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 48px 6%;
+}
 
 .categorias-lista {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
-  max-width: 750px;
-  margin: 0 auto 40px;
-  position: relative;
-  z-index: 1;
+  gap: 16px;
+  max-width: 760px;
+  margin: 0 auto 36px;
 }
 
 .btn-categoria {
-  margin: 0;
   min-width: 200px;
-  padding: 18px 32px;
+  padding: 18px 28px;
   font-size: 1rem;
-  background: linear-gradient(135deg, #131e2c, #0c1420);
-  border: 1px solid #263b4e;
-  border-left: 4px solid #00cfe8;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--vino);
+  color: var(--texto-principal);
+}
+
+.btn-categoria:hover {
+  background: var(--surface-elevated);
+  border-color: #544e5b;
+  border-left-color: var(--vino-hover);
+}
+
+p {
+  width: 100%;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+:host > button {
+  display: block;
+  margin: 12px auto 0;
+  min-width: 210px;
 }

@@ -20,11 +20,11 @@ public static class CategoriaEndpoints
             Respuestas.Manejar(async () => Results.Ok(await s.ObtenerPorCategoriaAsync(id))));
 
         grupo.MapPost("/", (Categoria c, CategoriaServicio s) =>
-             Respuestas.Manejar(async () =>
-    {
+            Respuestas.Manejar(async () =>
+            {
                 c.Id = await s.AgregarAsync(c);
-        return Results.Created($"/categorias/{c.Id}", c);
-     })).RequireAuthorization("SoloAdmin");   
+                return Results.Created($"/categorias/{c.Id}", c);
+            })).RequireAuthorization("SoloAdmin");
 
         grupo.MapPut("/{id:int}", (int id, Categoria c, CategoriaServicio s) =>
             Respuestas.Manejar(async () =>

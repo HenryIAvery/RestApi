@@ -1,0 +1,131 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 44px 6%;
+}
+
+.tablero-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.tablero-cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.tablero-acciones {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.aviso-auto {
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+}
+
+.alerta-error {
+  padding: 12px 18px;
+  margin: 0 0 22px;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 6px;
+  color: var(--error-texto);
+  text-align: center;
+  font-weight: 500;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.columna {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.columna h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-suave);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+  color: var(--texto-principal);
+}
+
+.contador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--vino-suave);
+  border: 1px solid var(--vino);
+  color: #f3c8d2;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--vino);
+  border-radius: 6px;
+}
+
+.ticket-proceso {
+  border-left-color: #a67c52;
+}
+
+.ticket-listo {
+  border-left-color: #5b7c65;
+}
+
+.ticket-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ticket-info strong {
+  color: var(--texto-principal);
+  font-size: 1.02rem;
+}
+
+.ticket-meta {
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+}
+
+.vacio {
+  margin: 8px 0;
+  padding: 18px 0;
+  text-align: center;
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+@media (max-width: 720px) {
+  .columnas {
+    grid-template-columns: 1fr;
+  }
+}

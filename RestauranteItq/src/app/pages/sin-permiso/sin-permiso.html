@@ -1,0 +1,12 @@
+<div class="sin-permiso-wrap">
+  <section class="card sin-permiso-card">
+    <h1>No tienes permiso</h1>
+    <p>
+      Tu rol (<strong>{{ auth.rol() || 'Sin rol' }}</strong>) no puede abrir esa pantalla.
+    </p>
+    <div class="acciones">
+      <button type="button" [routerLink]="auth.inicio()">Ir a mi inicio</button>
+      <button type="button" class="btn-secundario" routerLink="/">Volver al inicio</button>
+    </div>
+  </section>
+</div>

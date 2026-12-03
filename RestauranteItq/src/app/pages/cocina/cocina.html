@@ -1,0 +1,59 @@
+<div class="tablero-wrap">
+  <header class="tablero-cabecera">
+    <h1>Cocina</h1>
+    <div class="tablero-acciones">
+      <span class="aviso-auto">Actualización automática cada 10 s</span>
+      <button type="button" class="btn-secundario" [disabled]="cargando()" (click)="cargar()">
+        {{ cargando() ? 'Actualizando…' : 'Actualizar' }}
+      </button>
+    </div>
+  </header>
+
+  @if (error()) {
+    <p class="alerta-error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="columnas">
+    <section class="card columna">
+      <h2>
+        Por preparar
+        <span class="contador">{{ porPreparar().length }}</span>
+      </h2>
+
+      @for (p of porPreparar(); track p.id) {
+        <article class="ticket">
+          <div class="ticket-info">
+            <strong>Mesa {{ p.mesa }}</strong>
+            <span class="ticket-meta">Pedido #{{ p.id }}</span>
+          </div>
+          @if (auth.tieneRol('Cocina')) {
+            <button type="button" (click)="avanzar(p)">Empezar</button>
+          }
+        </article>
+      } @empty {
+        <p class="vacio">No hay pedidos confirmados pendientes de preparar.</p>
+      }
+    </section>
+
+    <section class="card columna">
+      <h2>
+        En preparación
+        <span class="contador">{{ enPreparacion().length }}</span>
+      </h2>
+
+      @for (p of enPreparacion(); track p.id) {
+        <article class="ticket ticket-proceso">
+          <div class="ticket-info">
+            <strong>Mesa {{ p.mesa }}</strong>
+            <span class="ticket-meta">Pedido #{{ p.id }}</span>
+          </div>
+          @if (auth.tieneRol('Cocina')) {
+            <button type="button" (click)="avanzar(p)">Listo</button>
+          }
+        </article>
+      } @empty {
+        <p class="vacio">No hay pedidos en preparación.</p>
+      }
+    </section>
+  </div>
+</div>

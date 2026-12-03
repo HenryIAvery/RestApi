@@ -16,14 +16,6 @@ public static class AuthEndpoints
             await s.LoginAsync(r) is { } res
                 ? Results.Ok(res)
                 : Results.Unauthorized());
-        // REGISTRO: solo el administrador crea cuentas
-        g.MapPost("/registro", (RegistroUsuario r, UsuarioServicio s) =>
-            Respuestas.Manejar(async () =>
-            {
-                var u = await s.RegistrarAsync(r);
-                return Results.Created($"/usuarios/{u.Id}", u);
-            }))
-         .RequireAuthorization("SoloAdmin");
 
         // YO: ¿quién soy según mi token?
         g.MapGet("/yo", (ClaimsPrincipal user) => Results.Ok(new

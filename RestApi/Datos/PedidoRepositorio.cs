@@ -19,6 +19,15 @@ public class PedidoRepositorio(RestauranteContext db) : IPedidoRepositorio
         return await q.OrderByDescending(p => p.Fecha).ToListAsync();
     }
 
+    public Task<List<Pedido>> ListarActivosAsync() =>
+        db.Pedidos
+          .AsNoTracking()
+          .Include(p => p.Mesa)
+          .Include(p => p.Detalles)
+          .Where(p => p.Estado != "Entregado")
+          .OrderBy(p => p.Fecha)
+          .ToListAsync();
+
     public Task<Pedido?> ObtenerPorIdAsync(int id) =>
         db.Pedidos
           .Include(p => p.Mesa)

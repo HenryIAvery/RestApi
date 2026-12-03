@@ -15,6 +15,11 @@ public static class PedidoEndpoints
             Results.Ok(await s.ListarAsync(estado)))
          .RequireAuthorization("Personal");
 
+        // GET /pedidos/activos → Personal (pedidos no entregados para Mesero y Cocina)
+        g.MapGet("/activos", async (PedidoServicio s) =>
+            Results.Ok(await s.ListarActivosAsync()))
+         .RequireAuthorization("Personal");
+
         // GET /pedidos/{id} → Personal
         g.MapGet("/{id:int}", (int id, PedidoServicio s) =>
             Respuestas.Manejar(async () =>

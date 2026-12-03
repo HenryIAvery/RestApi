@@ -1,0 +1,31 @@
+<div class="pagina-wrap">
+  <h1>Panel del personal</h1>
+
+  <section class="card panel-card">
+    @if (yo(); as u) {
+      <p class="saludo">
+        Hola, <strong>{{ u.nombre }}</strong>.
+      </p>
+      <p class="rol-linea">
+        Tu rol es <span class="badge-rol">{{ u.rol }}</span>
+      </p>
+    } @else {
+      <p class="estado-carga">Verificando tu sesión…</p>
+    }
+
+    <div class="panel-acciones">
+      @if (auth.tieneRol('Mesero', 'Administrador')) {
+        <button type="button" routerLink="/mesero">Mesero</button>
+      }
+      @if (auth.tieneRol('Cocina', 'Administrador')) {
+        <button type="button" routerLink="/cocina">Cocina</button>
+      }
+      @if (auth.tieneRol('Administrador')) {
+        <button type="button" routerLink="/admin/platos">Administrar carta</button>
+        <button type="button" routerLink="/reporte">Reporte del día</button>
+      }
+      <button type="button" class="btn-secundario" routerLink="/">Ir al inicio</button>
+      <button type="button" class="btn-peligro" (click)="salir()">Cerrar sesión</button>
+    </div>
+  </section>
+</div>

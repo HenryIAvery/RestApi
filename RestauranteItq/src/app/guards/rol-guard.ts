@@ -1,15 +1,16 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthApi } from '../services/auth-api';
+import { Auth } from '../services/auth';
 
-export const rolGuard = (...roles: string[]): CanActivateFn => {
-  return () => {
-    const auth = inject(AuthApi);
-    const router = inject(Router);
-    const rol = auth.rol();
+// Se ejecuta después de authGuard: comprueba si el rol actual está en route.data['roles']
+export const rolGuard: CanActivateFn = (route) => {
+  const auth = inject(Auth);
+  const router = inject(Router);
 
-    if (rol && roles.includes(rol)) return true;
+  const roles = (route.data['roles'] as string[] | undefined) ?? [];
+  if (auth.tieneRol(...roles)) {
+    return true;
+  }
 
-    return router.createUrlTree(['/login']);
-  };
+  return router.createUrlTree(['/sin-permiso']);
 };

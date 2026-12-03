@@ -25,12 +25,12 @@ namespace RestApi.Endpoints
                     return Results.Created($"/mesas/{m.Id}", m);
                 }));
             g.MapPut("/{id:int}", (int id, Mesa m, MesaServicio s) =>
-    Respuestas.Manejar(async () =>
-    {
-        m.Id = id;
-        await s.ActualizarAsync(m);
-        return Results.Ok(m);
-    }));
+                Respuestas.Manejar(async () =>
+                {
+                    m.Id = id;
+                    await s.ActualizarAsync(m);
+                    return Results.Ok(m);
+                }));
 
             g.MapDelete("/{id:int}", (int id, MesaServicio s) =>
                 Respuestas.Manejar(async () =>
@@ -38,18 +38,19 @@ namespace RestApi.Endpoints
                     await s.EliminarAsync(id);
                     return Results.NoContent();
                 }));
+
             g.MapGet("/{id:int}/qr", (int id, MesaServicio s, IConfiguration cfg) =>
                 Respuestas.Manejar(async () =>
-    {
-        var mesa = await s.ObtenerAsync(id);            // 404 si no existe
-        var url = $"{cfg["App:UrlMenu"]}?mesa={mesa.Numero}";
+                {
+                    var mesa = await s.ObtenerAsync(id);            // 404 si no existe
+                    var url = $"{cfg["App:UrlMenu"]}?mesa={mesa.Numero}";
 
-        using var gen = new QRCodeGenerator();
-        using var datos = gen.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
-        var png = new PngByteQRCode(datos).GetGraphic(10);
+                    using var gen = new QRCodeGenerator();
+                    using var datos = gen.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
+                    var png = new PngByteQRCode(datos).GetGraphic(10);
 
-        return Results.File(png, "image/png", $"mesa-{mesa.Numero}.png");
-    }));
+                    return Results.File(png, "image/png", $"mesa-{mesa.Numero}.png");
+                }));
         }
     }
 

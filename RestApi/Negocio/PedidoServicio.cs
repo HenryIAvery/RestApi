@@ -11,6 +11,18 @@ public class PedidoServicio(
     public Task<List<Pedido>> ListarAsync(string? estado = null) =>
         pedidos.ListarAsync(estado);
 
+    public async Task<List<PedidoActivoDto>> ListarActivosAsync()
+    {
+        var activos = await pedidos.ListarActivosAsync();
+        return activos.Select(p => new PedidoActivoDto(
+            p.Id,
+            p.Mesa?.Numero ?? p.MesaId,
+            p.Estado,
+            p.Detalles.Sum(d => d.Cantidad * d.PrecioUnitario),
+            p.Fecha
+        )).ToList();
+    }
+
     public async Task<Pedido> ObtenerAsync(int id) =>
         await pedidos.ObtenerPorIdAsync(id)
         ?? throw new KeyNotFoundException($"No existe el pedido {id}.");
@@ -57,12 +69,14 @@ public class PedidoServicio(
         var pedido = await ObtenerAsync(id);
 
         // Flujo de estados y qué rol puede hacer cada transición:
-        // Pendiente → EnPreparacion (Cocina)
-        // EnPreparacion → Listo     (Cocina)
-        // Listo → Entregado         (Mesero)
+        // Pendiente     → Confirmado    (Mesero)
+        // Confirmado    → EnPreparacion (Cocina)
+        // EnPreparacion → Listo         (Cocina)
+        // Listo         → Entregado     (Mesero)
         var (siguiente, rolRequerido) = pedido.Estado switch
         {
-            "Pendiente"     => ("EnPreparacion", Roles.Cocina),
+            "Pendiente"     => ("Confirmado",    Roles.Mesero),
+            "Confirmado"    => ("EnPreparacion", Roles.Cocina),
             "EnPreparacion" => ("Listo",         Roles.Cocina),
             "Listo"         => ("Entregado",     Roles.Mesero),
             "Entregado"     => throw new InvalidOperationException(
@@ -71,9 +85,9 @@ public class PedidoServicio(
                                    $"Estado desconocido: {pedido.Estado}.")
         };
 
-        if (rol != rolRequerido && rol != Roles.Administrador)
+        if (rol != rolRequerido)
             throw new UnauthorizedAccessException(
-                $"Solo {rolRequerido} puede pasar el pedido a {siguiente}.");
+                $"Ahora le toca a: {rolRequerido}.");
 
         pedido.Estado = siguiente;
         await pedidos.GuardarCambiosAsync();

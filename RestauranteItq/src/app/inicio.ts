@@ -1,16 +1,19 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { Auth } from './services/auth';
 
 @Component({
-    selector: 'app-inicio',
-    imports: [RouterLink],
-    template:`
-     <h1>Hola, mundo </h1>
-     <p>Estudiantes bienvenidos</p>
-     <button type="button" routerLink="/carta">Ver carta</button>
-     <button type="button" routerLink="/categorias">Ver categorías</button>
-     <button type="button" routerLink="/pedido">Ver pedidos</button>
-     <button type="button" routerLink="/reporte">Reporte del día</button>
-     `,
+  selector: 'app-inicio',
+  imports: [RouterLink],
+  templateUrl: './inicio.html',
+  styleUrl: './inicio.css',
 })
-export class Inicio {}
+export class Inicio {
+  auth = inject(Auth);
+  private router = inject(Router);
+
+  salir() {
+    this.auth.salir();
+    this.router.navigate(['/login']);
+  }
+}

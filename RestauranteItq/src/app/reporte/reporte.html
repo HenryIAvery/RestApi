@@ -4,18 +4,13 @@
   <div class="filtro-barra">
     <label for="fechaInput">
       <span>Fecha del reporte:</span>
-      <input
-        id="fechaInput"
-        type="date"
-        [(ngModel)]="fecha"
-        (change)="cargar()"
-      />
+      <input id="fechaInput" type="date" [(ngModel)]="fecha" (change)="cargar()" />
     </label>
-    <button type="button" class="btn-accion" (click)="cargar()">
-      Recargar
+    <button type="button" [disabled]="cargando()" (click)="cargar()">
+      {{ cargando() ? 'Cargando…' : 'Recargar' }}
     </button>
-    <button type="button" class="btn-accion btn-secundario" routerLink="/login">
-      Cambiar usuario ({{ auth.rol() || 'Sin sesión' }})
+    <button type="button" class="btn-peligro" (click)="salir()">
+      Cerrar sesión ({{ auth.usuario()?.rol || 'Sin sesión' }})
     </button>
   </div>
 
@@ -84,13 +79,10 @@
             <div class="fila-estado">
               <div class="estado-cabecera">
                 <span class="estado-nombre">{{ e.estado }}</span>
-                <span class="estado-cifra">
-                  {{ e.cantidad }} ({{ porcentaje(e.cantidad) }}%)
-                </span>
+                <span class="estado-cifra"> {{ e.cantidad }} ({{ porcentaje(e.cantidad) }}%) </span>
               </div>
               <div class="pista">
                 <div
-                  class="barra"
                   [class]="'barra estado-' + e.estado.toLowerCase()"
                   [style.width.%]="porcentaje(e.cantidad)"
                 ></div>
@@ -105,6 +97,6 @@
   }
 
   <div class="acciones-pie">
-    <button type="button" routerLink="/">Volver al Inicio</button>
+    <button type="button" class="btn-secundario" routerLink="/">Volver al Inicio</button>
   </div>
 </div>

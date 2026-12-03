@@ -1,0 +1,61 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 56px 6%;
+}
+
+.pagina-wrap {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.panel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px;
+  text-align: center;
+}
+
+.saludo {
+  font-size: 1.35rem;
+  color: var(--texto-principal);
+  margin: 0;
+}
+
+.rol-linea {
+  font-size: 1.05rem;
+  color: var(--texto-secundario);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.badge-rol {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--vino-suave);
+  border: 1px solid var(--vino);
+  color: var(--texto-principal);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.estado-carga {
+  color: var(--texto-suave);
+  font-style: italic;
+  margin: 8px 0;
+}
+
+.panel-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-suave);
+}

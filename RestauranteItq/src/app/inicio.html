@@ -1,0 +1,44 @@
+<div class="inicio-wrap">
+  <header class="inicio-cabecera">
+    <h1>Restaurante ITQ</h1>
+    <p class="subtitulo">Bienvenidos. Selecciona una sección para continuar.</p>
+  </header>
+
+  <section class="card inicio-grid">
+    <div class="grupo">
+      <h2>Menú y clientes</h2>
+      <div class="botones">
+        <button type="button" routerLink="/carta">Ver carta</button>
+        <button type="button" class="btn-secundario" routerLink="/categorias">
+          Ver categorías
+        </button>
+        <button type="button" class="btn-secundario" routerLink="/pedido">Ver pedidos</button>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <h2>Personal</h2>
+      <div class="botones">
+        @if (auth.usuario(); as u) {
+          <button type="button" [routerLink]="auth.inicio()">Mi pantalla</button>
+          @if (auth.tieneRol('Mesero', 'Administrador')) {
+            <button type="button" class="btn-secundario" routerLink="/mesero">Mesero</button>
+          }
+          @if (auth.tieneRol('Cocina', 'Administrador')) {
+            <button type="button" class="btn-secundario" routerLink="/cocina">Cocina</button>
+          }
+          @if (auth.tieneRol('Administrador')) {
+            <button type="button" class="btn-secundario" routerLink="/reporte">
+              Reporte del día
+            </button>
+          }
+          <button type="button" class="btn-peligro" (click)="salir()">
+            Cerrar sesión ({{ u.rol }})
+          </button>
+        } @else {
+          <button type="button" routerLink="/login">Iniciar sesión</button>
+        }
+      </div>
+    </div>
+  </section>
+</div>

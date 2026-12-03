@@ -1,1 +1,37 @@
-<router-outlet />
+<header class="topbar">
+  <a class="marca" routerLink="/">Restaurante ITQ</a>
+
+  <nav class="nav-links">
+    <a routerLink="/carta" routerLinkActive="activo">Carta</a>
+    <a routerLink="/categorias" routerLinkActive="activo">Categorías</a>
+    @if (auth.tieneRol('Administrador')) {
+      <a routerLink="/panel" routerLinkActive="activo">Panel</a>
+    }
+    @if (auth.tieneRol('Mesero', 'Administrador')) {
+      <a routerLink="/mesero" routerLinkActive="activo">Mesero</a>
+    }
+    @if (auth.tieneRol('Cocina', 'Administrador')) {
+      <a routerLink="/cocina" routerLinkActive="activo">Cocina</a>
+    }
+    @if (auth.tieneRol('Administrador')) {
+      <a routerLink="/admin/platos" routerLinkActive="activo">Admin Carta</a>
+      <a routerLink="/reporte" routerLinkActive="activo">Reporte</a>
+    }
+  </nav>
+
+  <div class="sesion-box">
+    @if (auth.usuario(); as u) {
+      <span class="usuario-info">
+        {{ u.nombre }}
+        <span class="rol-pill">{{ u.rol }}</span>
+      </span>
+      <button type="button" class="btn-peligro btn-sm" (click)="salir()">Cerrar sesión</button>
+    } @else {
+      <button type="button" class="btn-sm" routerLink="/login">Iniciar sesión</button>
+    }
+  </div>
+</header>
+
+<main class="contenido">
+  <router-outlet />
+</main>

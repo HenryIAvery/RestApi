@@ -1,0 +1,58 @@
+<div class="form-wrap">
+  <h1>{{ id ? 'Editar plato' : 'Nuevo plato' }}</h1>
+
+  <form class="card plato-card" [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" formControlName="nombre" />
+      @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+        <small class="campo-error">El nombre es obligatorio (máx. 100 caracteres).</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" rows="3" formControlName="descripcion"></textarea>
+      @if (form.controls.descripcion.touched && form.controls.descripcion.invalid) {
+        <small class="campo-error">Máximo 250 caracteres.</small>
+      }
+    </div>
+
+    <div class="fila-doble">
+      <div class="campo">
+        <label for="precio">Precio</label>
+        <input id="precio" type="number" step="0.01" min="0.01" formControlName="precio" />
+        @if (form.controls.precio.touched && form.controls.precio.invalid) {
+          <small class="campo-error">Debe ser mayor a 0.</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="categoriaId">Categoría</label>
+        <select id="categoriaId" formControlName="categoriaId">
+          @for (c of categorias(); track c.id) {
+            <option [ngValue]="c.id">{{ c.nombre }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    @if (id) {
+      <label class="checkbox-campo">
+        <input type="checkbox" formControlName="disponible" />
+        <span>Plato disponible</span>
+      </label>
+    }
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <div class="acciones">
+      <button type="submit" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : id ? 'Guardar cambios' : 'Crear plato' }}
+      </button>
+      <button type="button" class="btn-secundario" routerLink="/admin/platos">Cancelar</button>
+    </div>
+  </form>
+</div>

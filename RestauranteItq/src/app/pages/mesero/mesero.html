@@ -1,0 +1,59 @@
+<div class="tablero-wrap">
+  <header class="tablero-cabecera">
+    <h1>Mesero</h1>
+    <div class="tablero-acciones">
+      <span class="aviso-auto">Actualización automática cada 10 s</span>
+      <button type="button" class="btn-secundario" [disabled]="cargando()" (click)="cargar()">
+        {{ cargando() ? 'Actualizando…' : 'Actualizar' }}
+      </button>
+    </div>
+  </header>
+
+  @if (error()) {
+    <p class="alerta-error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="columnas">
+    <section class="card columna">
+      <h2>
+        Nuevos
+        <span class="contador">{{ porConfirmar().length }}</span>
+      </h2>
+
+      @for (p of porConfirmar(); track p.id) {
+        <article class="ticket">
+          <div class="ticket-info">
+            <strong>Mesa {{ p.mesa }}</strong>
+            <span class="ticket-meta">Pedido #{{ p.id }} · {{ p.total | currency }}</span>
+          </div>
+          @if (auth.tieneRol('Mesero')) {
+            <button type="button" (click)="avanzar(p)">Confirmar</button>
+          }
+        </article>
+      } @empty {
+        <p class="vacio">No hay pedidos nuevos por confirmar.</p>
+      }
+    </section>
+
+    <section class="card columna">
+      <h2>
+        Listos para llevar
+        <span class="contador">{{ listos().length }}</span>
+      </h2>
+
+      @for (p of listos(); track p.id) {
+        <article class="ticket ticket-listo">
+          <div class="ticket-info">
+            <strong>Mesa {{ p.mesa }}</strong>
+            <span class="ticket-meta">Pedido #{{ p.id }} · {{ p.total | currency }}</span>
+          </div>
+          @if (auth.tieneRol('Mesero')) {
+            <button type="button" (click)="avanzar(p)">Entregado</button>
+          }
+        </article>
+      } @empty {
+        <p class="vacio">No hay pedidos listos para entregar.</p>
+      }
+    </section>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 56px 6%;
+}
+
+.login-wrap {
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sesion-activa {
+  width: 100%;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  border-left: 4px solid var(--vino);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.sesion-activa p {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+}
+
+.sesion-activa strong {
+  color: var(--texto-principal);
+}
+
+.sesion-acciones {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.login-card {
+  width: 100%;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-top: 3px solid var(--vino);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  color: var(--texto-secundario);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+input {
+  padding: 11px 14px;
+  background: var(--bg-secundario);
+  border: 1px solid var(--border);
+  color: var(--texto-principal);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+input:focus {
+  border-color: var(--vino-hover);
+  box-shadow: 0 0 0 3px var(--vino-suave);
+}
+
+.error {
+  padding: 10px 14px;
+  margin: 0;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 6px;
+  color: var(--error-texto);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.login-card button[type='submit'] {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.login-wrap > button {
+  margin-top: 20px;
+}

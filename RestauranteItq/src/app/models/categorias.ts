@@ -1,4 +1,4 @@
-export interface categorias{
-    id: number;
-    nombre: string;
+export interface categorias {
+  id: number;
+  nombre: string;
 }

@@ -22,8 +22,8 @@ export class CartaP {
       switchMap((params) => {
         const id = params.get('categoriaId');
         return id ? this.categoriasApi.platosPorCategoria(Number(id)) : this.menuApi.platos();
-      })
+      }),
     ),
-    { initialValue: [] }
+    { initialValue: [] },
   );
 }

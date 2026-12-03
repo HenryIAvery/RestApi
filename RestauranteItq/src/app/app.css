@@ -1,0 +1,84 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 14px 6%;
+  background: var(--bg-secundario);
+  border-bottom: 1px solid var(--border);
+}
+
+.marca {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--texto-principal);
+  text-decoration: none;
+  letter-spacing: 0.4px;
+}
+
+.marca:hover {
+  color: #e6c6b8;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-links a {
+  color: var(--texto-secundario);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 600;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.activo {
+  color: var(--texto-principal);
+  border-bottom-color: var(--vino-hover);
+}
+
+.sesion-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.usuario-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+.rol-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--vino-suave);
+  border: 1px solid var(--vino);
+  color: var(--texto-principal);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.contenido {
+  min-height: calc(100vh - 60px);
+}
