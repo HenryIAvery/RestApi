@@ -22,6 +22,7 @@ const soloAdmin = {
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'login', component: Login },
+  { path: 'menu', component: CartaP },
   { path: 'carta', component: CartaP },
   { path: 'carta/:categoriaId', component: CartaP },
   { path: 'categorias', component: Categorias },
@@ -29,7 +30,8 @@ export const routes: Routes = [
   {
     path: 'panel',
     component: Panel,
-    canActivate: [authGuard],
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Administrador', 'Mesero', 'Cocina'] },
   },
   {
     path: 'mesero',

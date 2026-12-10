@@ -11,35 +11,40 @@ public class PedidoServicio(
     public Task<List<Pedido>> ListarAsync(string? estado = null) =>
         pedidos.ListarAsync(estado);
 
-    public async Task<List<PedidoActivoDto>> ListarActivosAsync()
+    public async Task<List<PedidoDto>> ListarActivosAsync()
     {
         var activos = await pedidos.ListarActivosAsync();
-        return activos.Select(p => new PedidoActivoDto(
-            p.Id,
-            p.Mesa?.Numero ?? p.MesaId,
-            p.Estado,
-            p.Detalles.Sum(d => d.Cantidad * d.PrecioUnitario),
-            p.Fecha
-        )).ToList();
+        return activos.Select(p => MapearDto(p)).ToList();
     }
 
     public async Task<Pedido> ObtenerAsync(int id) =>
         await pedidos.ObtenerPorIdAsync(id)
         ?? throw new KeyNotFoundException($"No existe el pedido {id}.");
 
-    public async Task<Pedido> CrearAsync(CrearPedidoRequest req)
+    public async Task<PedidoDto> CrearAsync(CrearPedidoRequest req)
     {
         if (req.Items is null || req.Items.Count == 0)
             throw new ArgumentException("El pedido debe tener al menos un plato.");
 
-        var mesa = await mesas.ObtenerPorIdAsync(req.MesaId)
-            ?? throw new KeyNotFoundException($"No existe la mesa {req.MesaId}.");
+        if (req.MesaNumero <= 0)
+            throw new ArgumentException("El número de mesa debe ser mayor a 0.");
+
+        var observacion = string.IsNullOrWhiteSpace(req.Observacion)
+            ? null
+            : req.Observacion.Trim();
+
+        if (observacion is not null && observacion.Length > 200)
+            throw new ArgumentException("La observación no puede superar los 200 caracteres.");
+
+        var mesa = await mesas.ObtenerPorNumeroAsync(req.MesaNumero)
+            ?? throw new KeyNotFoundException($"No existe la mesa {req.MesaNumero}.");
 
         var pedido = new Pedido
         {
             MesaId = mesa.Id,
             Fecha = DateTime.Now,
-            Estado = "Pendiente"
+            Estado = "Pendiente",
+            Observacion = observacion
         };
 
         foreach (var item in req.Items)
@@ -61,10 +66,10 @@ public class PedidoServicio(
         }
 
         await pedidos.AgregarAsync(pedido);
-        return pedido;
+        return MapearDto(pedido, mesa.Numero);
     }
 
-    public async Task<Pedido> AvanzarAsync(int id, string rol)
+    public async Task<PedidoDto> AvanzarAsync(int id, string rol)
     {
         var pedido = await ObtenerAsync(id);
 
@@ -91,6 +96,16 @@ public class PedidoServicio(
 
         pedido.Estado = siguiente;
         await pedidos.GuardarCambiosAsync();
-        return pedido;
+        return MapearDto(pedido);
     }
+
+    private static PedidoDto MapearDto(Pedido p, int? mesaNumero = null) =>
+        new(
+            p.Id,
+            mesaNumero ?? p.Mesa?.Numero ?? p.MesaId,
+            p.Estado,
+            p.Detalles.Sum(d => d.Cantidad * d.PrecioUnitario),
+            p.Observacion,
+            p.Fecha
+        );
 }

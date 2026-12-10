@@ -1,18 +1,69 @@
 <h1>Carta de platillos</h1>
+
+@if (carrito.mesa()) {
+  <p class="mesa">Mesa {{ carrito.mesa() }}</p>
+}
+
+@if (carrito.cantidad() > 0) {
+  <section class="card barra-carrito">
+    <div class="barra-carrito-info">
+      <strong>{{ carrito.cantidad() }} {{ carrito.cantidad() === 1 ? 'plato' : 'platos' }} en tu pedido</strong>
+      <span class="barra-carrito-total">Total: {{ carrito.total() | currency }}</span>
+    </div>
+    <div class="barra-carrito-acciones">
+      <button type="button" routerLink="/pedido">Ver pedido</button>
+      <button type="button" class="btn-peligro" (click)="carrito.vaciar()">Vaciar</button>
+    </div>
+  </section>
+}
+
 <section class="menu">
   @for (p of platos(); track p.id) {
-    <article class="card">
-      <h2>{{ p.nombre }}</h2>
-      <p>{{ p.descripcion }}</p>
-      <p>
-        <b>{{ p.precio | currency }}</b>
-      </p>
-      <p>Categoría: {{ p.categoria }}</p>
+    <article class="card plato-card">
+      <div class="plato-info">
+        <h2>{{ p.nombre }}</h2>
+        <p>{{ p.descripcion }}</p>
+        <p class="plato-precio">
+          <b>{{ p.precio | currency }}</b>
+          <span class="plato-cat">· {{ p.categoria }}</span>
+        </p>
+      </div>
+
+      <div class="plato-controles">
+        @if (carrito.cantidadDe(p.id); as cant) {
+          <div class="selector-cantidad">
+            <button
+              type="button"
+              class="btn-secundario btn-qty"
+              aria-label="Restar uno"
+              (click)="carrito.cambiar(p.id, -1)"
+            >
+              −
+            </button>
+            <span class="qty-valor">{{ cant }}</span>
+            <button
+              type="button"
+              class="btn-qty"
+              aria-label="Sumar uno"
+              (click)="carrito.cambiar(p.id, 1)"
+            >
+              +
+            </button>
+          </div>
+          <span class="subtotal">{{ p.precio * cant | currency }}</span>
+        } @else {
+          <button type="button" class="btn-agregar" (click)="carrito.agregar(p)">
+            Agregar al carrito
+          </button>
+        }
+      </div>
     </article>
   } @empty {
-    <p>Cargando el menú o no hay platillos en esta categoría…</p>
+    <p class="vacio">Cargando el menú o no hay platillos en esta categoría…</p>
   }
 </section>
 
-<button type="button" routerLink="/categorias">Ver Categorías</button>
-<button type="button" class="btn-secundario" routerLink="/">Inicio</button>
+<div class="acciones-pie">
+  <button type="button" routerLink="/categorias">Ver Categorías</button>
+  <button type="button" class="btn-secundario" routerLink="/">Inicio</button>
+</div>

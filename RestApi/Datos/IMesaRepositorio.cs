@@ -5,6 +5,7 @@ using RestApi.Entidades;
     {
     public Task<List<Mesa>> ObtenerTodasAsync();
     public Task<Mesa?> ObtenerPorIdAsync(int id);
+    public Task<Mesa?> ObtenerPorNumeroAsync(int numero);
     public Task<bool> ExisteNumeroAsync(int numero, int idExcluir);
     public Task<int> AgregarAsync(Mesa m);
     public Task<bool> ActualizarAsync(Mesa m);

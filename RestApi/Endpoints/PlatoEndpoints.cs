@@ -37,7 +37,7 @@ public static class PlatoEndpoints
             try
             {
                 var actualizado = await s.ActualizarAsync(p);
-                return actualizado ? Results.NoContent() : Results.NotFound(new { error = "Plato no encontrado." });
+                return actualizado ? Results.Ok(p) : Results.NotFound(new { error = "Plato no encontrado." });
             }
             catch (ArgumentException ex)
             {

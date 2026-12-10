@@ -30,10 +30,13 @@ public class RestauranteContext(
             e.Property(d => d.PrecioUnitario)
              .HasPrecision(10, 2);
         });
-        mb.Entity<Pedido>()
-          .HasMany(p => p.Detalles)
-          .WithOne()
-          .HasForeignKey(d => d.PedidoId);
+        mb.Entity<Pedido>(e =>
+        {
+            e.Property(p => p.Observacion).HasMaxLength(200).IsRequired(false);
+            e.HasMany(p => p.Detalles)
+             .WithOne()
+             .HasForeignKey(d => d.PedidoId);
+        });
     }
 }
 

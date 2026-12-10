@@ -9,6 +9,13 @@
     </div>
   </header>
 
+  @if (hayPedidoNuevo()) {
+    <div class="alerta-nuevo" role="status">
+      <span>Pedido nuevo recibido. Revisa la columna Nuevos.</span>
+      <button type="button" class="btn-secundario btn-sm" (click)="cerrarAviso()">Entendido</button>
+    </div>
+  }
+
   @if (error()) {
     <p class="alerta-error" role="alert">{{ error() }}</p>
   }
@@ -25,6 +32,9 @@
           <div class="ticket-info">
             <strong>Mesa {{ p.mesa }}</strong>
             <span class="ticket-meta">Pedido #{{ p.id }} · {{ p.total | currency }}</span>
+            @if (p.observacion) {
+              <span class="ticket-obs">Obs: {{ p.observacion }}</span>
+            }
           </div>
           @if (auth.tieneRol('Mesero')) {
             <button type="button" (click)="avanzar(p)">Confirmar</button>
@@ -46,6 +56,9 @@
           <div class="ticket-info">
             <strong>Mesa {{ p.mesa }}</strong>
             <span class="ticket-meta">Pedido #{{ p.id }} · {{ p.total | currency }}</span>
+            @if (p.observacion) {
+              <span class="ticket-obs">Obs: {{ p.observacion }}</span>
+            }
           </div>
           @if (auth.tieneRol('Mesero')) {
             <button type="button" (click)="avanzar(p)">Entregado</button>

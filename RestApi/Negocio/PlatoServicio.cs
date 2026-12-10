@@ -10,25 +10,26 @@ public class PlatoServicio(IPlatoRepositorio repo)
 
     public async Task<int> AgregarAsync(Plato p)
     {
-        // Ejemplo de lógica de negocio antes de MySQL
-        if (p.Precio <= 0)
-        {
-            throw new ArgumentException("El precio del plato debe ser mayor a 0.");
-        }
-
+        ValidarPlato(p);
         return await repo.AgregarAsync(p);
     }
 
     public async Task<bool> ActualizarAsync(Plato p)
     {
-        // Lógica de negocio: Validar que el precio sea correcto
-        if (p.Precio <= 0)
-        {
-            throw new ArgumentException("El precio del plato debe ser mayor a 0.");
-        }
-
-        // Llama al método que ya creaste en el repositorio
+        ValidarPlato(p);
         return await repo.ActualizarAsync(p);
+    }
+
+    private static void ValidarPlato(Plato p)
+    {
+        if (string.IsNullOrWhiteSpace(p.Nombre))
+            throw new ArgumentException("El nombre del plato es obligatorio.");
+
+        if (p.Precio <= 0)
+            throw new ArgumentException("El precio del plato debe ser mayor a 0.");
+
+        if (p.CategoriaId <= 0)
+            throw new ArgumentException("La categoría del plato no es válida.");
     }
 
     public async Task<bool> EliminarAsync(int id)

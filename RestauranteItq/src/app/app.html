@@ -4,6 +4,12 @@
   <nav class="nav-links">
     <a routerLink="/carta" routerLinkActive="activo">Carta</a>
     <a routerLink="/categorias" routerLinkActive="activo">Categorías</a>
+    <a routerLink="/pedido" routerLinkActive="activo" class="nav-carrito">
+      Pedido
+      @if (carrito.cantidad() > 0) {
+        <span class="carrito-badge">{{ carrito.cantidad() }}</span>
+      }
+    </a>
     @if (auth.tieneRol('Administrador')) {
       <a routerLink="/panel" routerLinkActive="activo">Panel</a>
     }
@@ -14,7 +20,7 @@
       <a routerLink="/cocina" routerLinkActive="activo">Cocina</a>
     }
     @if (auth.tieneRol('Administrador')) {
-      <a routerLink="/admin/platos" routerLinkActive="activo">Admin Carta</a>
+      <a routerLink="/admin/platos" routerLinkActive="activo">Administrar platos</a>
       <a routerLink="/reporte" routerLinkActive="activo">Reporte</a>
     }
   </nav>

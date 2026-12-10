@@ -91,6 +91,26 @@ Content-Type: application/json
 # 2. PLATOS Y CATEGORÍAS (200, 201, 204, 400, 401, 403, 404, 409)
 # ============================================================================
 
+### 2.0a Login Administrador (ejecuta primero para obtener token vigente) → 200 OK
+# @name loginAdmin
+POST {{RestApi_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "correo": "admin@itq.ec",
+  "password": "Admin12345"
+}
+
+### 2.0b Login Mesero (ejecuta antes de 2.2c; ajusta correo/password si en tu BD es otro) → 200 OK
+# @name loginMesero
+POST {{RestApi_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "correo": "mesero@itq.ec",
+  "password": "Mesero12345"
+}
+
 ### 2.1 Obtener todos los platos (Público) → 200 OK
 GET {{RestApi_HostAddress}}/platos
 Accept: application/json
@@ -99,9 +119,62 @@ Accept: application/json
 GET {{RestApi_HostAddress}}/platos/999
 Accept: application/json
 
+### 2.2b Crear plato SIN token → 401 Unauthorized
+POST {{RestApi_HostAddress}}/platos
+Content-Type: application/json
+
+{
+  "nombre": "Plato sin token",
+  "descripcion": "Debe devolver 401",
+  "precio": 5.50,
+  "disponible": true,
+  "categoriaId": 1
+}
+
+### 2.2c Crear plato con rol Mesero (no es Admin) → 403 Forbidden
+POST {{RestApi_HostAddress}}/platos
+Authorization: Bearer {{loginMesero.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "nombre": "Plato de Mesero",
+  "descripcion": "Debe devolver 403",
+  "precio": 5.50,
+  "disponible": true,
+  "categoriaId": 1
+}
+
+### 2.2d Crear plato exitosamente (como Admin) → 201 Created
+# @name platoCreado
+POST {{RestApi_HostAddress}}/platos
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "nombre": "Bolón con queso",
+  "descripcion": "Plátano verde majado con queso criollo",
+  "precio": 3.50,
+  "disponible": true,
+  "categoriaId": 1
+}
+
+### 2.2e Actualizar el plato recién creado (como Admin) → 200 OK
+PUT {{RestApi_HostAddress}}/platos/{{platoCreado.response.body.$.id}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "id": {{platoCreado.response.body.$.id}},
+  "nombre": "Bolón mixto actualizado",
+  "descripcion": "Plátano verde con queso y chicharrón",
+  "precio": 4.25,
+  "disponible": true,
+  "categoriaId": 1
+}
+
 ### 2.3 Crear plato con precio inválido (<= 0) → 400 Bad Request
 POST {{RestApi_HostAddress}}/platos
-Authorization: Bearer {{tokenAdmin}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
 Content-Type: application/json
 
 {
@@ -114,7 +187,7 @@ Content-Type: application/json
 
 ### 2.4 Actualizar plato con IDs distintos → 400 Bad Request
 PUT {{RestApi_HostAddress}}/platos/4
-Authorization: Bearer {{tokenAdmin}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
 Content-Type: application/json
 
 {
@@ -126,13 +199,13 @@ Content-Type: application/json
   "categoriaId": 1
 }
 
-### 2.5 Eliminar un plato exitosamente (borrado lógico) → 204 No Content
-DELETE {{RestApi_HostAddress}}/platos/6
-Authorization: Bearer {{tokenAdmin}}
+### 2.5 Eliminar el plato recién creado (borrado lógico) → 204 No Content
+DELETE {{RestApi_HostAddress}}/platos/{{platoCreado.response.body.$.id}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
 
 ### 2.6 Eliminar categoría que tiene platos asociados → 409 Conflict
 DELETE {{RestApi_HostAddress}}/categorias/1
-Authorization: Bearer {{tokenAdmin}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
 
 
 # ============================================================================

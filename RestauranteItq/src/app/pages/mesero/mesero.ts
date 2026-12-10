@@ -18,6 +18,8 @@ export class Mesero {
   lista = signal<Pedido[]>([]);
   error = signal('');
   cargando = signal(false);
+  hayPedidoNuevo = signal(false);
+  private pendientesAnteriores: number | null = null;
 
   porConfirmar = computed(() => this.lista().filter((p) => p.estado === 'Pendiente'));
   listos = computed(() => this.lista().filter((p) => p.estado === 'Listo'));
@@ -35,6 +37,12 @@ export class Mesero {
     this.cargando.set(true);
     this.pedidosApi.activos().subscribe({
       next: (pedidos) => {
+        const pendientesActuales = pedidos.filter((p) => p.estado === 'Pendiente').length;
+        if (this.pendientesAnteriores !== null && pendientesActuales > this.pendientesAnteriores) {
+          this.hayPedidoNuevo.set(true);
+        }
+        this.pendientesAnteriores = pendientesActuales;
+
         this.lista.set(pedidos);
         this.error.set('');
         this.cargando.set(false);
@@ -46,7 +54,12 @@ export class Mesero {
     });
   }
 
+  cerrarAviso() {
+    this.hayPedidoNuevo.set(false);
+  }
+
   avanzar(p: Pedido) {
+    this.hayPedidoNuevo.set(false);
     this.pedidosApi.avanzar(p.id).subscribe({
       next: () => this.cargar(),
       error: (err: HttpErrorResponse) => this.error.set(mensajeDeError(err)),

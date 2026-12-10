@@ -1,11 +1,15 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Pedido } from '../models/pedido';
+import { CrearPedidoRequest, Pedido } from '../models/pedido';
 
 @Injectable({ providedIn: 'root' })
 export class PedidosApi {
   private http = inject(HttpClient);
   private url = 'http://localhost:5260/pedidos';
+
+  crear(req: CrearPedidoRequest) {
+    return this.http.post<Pedido>(this.url, req);
+  }
 
   activos() {
     return this.http.get<Pedido[]>(`${this.url}/activos`);
@@ -22,7 +26,9 @@ export function mensajeDeError(err: HttpErrorResponse): string {
   if (typeof err.error === 'string' && err.error) return err.error;
   const mensajeApi = err.error?.mensaje ?? err.error?.error ?? err.error?.detail;
   if (mensajeApi) return mensajeApi;
+  if (err.status === 400) return 'Los datos enviados no son válidos.';
   if (err.status === 403) return 'Tu rol no puede realizar esta acción.';
   if (err.status === 404) return 'No se encontró el recurso solicitado.';
-  return 'No se pudo completar la acción.';
+  if (err.status === 409) return 'Esta acción no está permitida en el estado actual.';
+  return `Error inesperado (${err.status}).`;
 }

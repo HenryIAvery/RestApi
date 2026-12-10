@@ -13,6 +13,9 @@ namespace RestApi.Datos
         public Task<Mesa?> ObtenerPorIdAsync(int id) =>
             db.Mesas.FindAsync(id).AsTask();
 
+        public Task<Mesa?> ObtenerPorNumeroAsync(int numero) =>
+            db.Mesas.FirstOrDefaultAsync(m => m.Numero == numero);
+
         public Task<bool> ExisteNumeroAsync(int numero,
                                              int idExcluir) =>
             db.Mesas.AnyAsync(m => m.Numero == numero

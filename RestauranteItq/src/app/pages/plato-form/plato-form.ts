@@ -5,7 +5,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { MenuApi } from '../../services/menu-api';
 import { CategoriasApi } from '../../services/categorias-api';
-import { mensajeDeError } from '../../services/pedidos-api';
 import { categorias } from '../../models/categorias';
 
 @Component({
@@ -45,7 +44,7 @@ export class PlatoForm implements OnInit {
         }
       },
       error: (err: HttpErrorResponse) => {
-        this.error.set(mensajeDeError(err));
+        this.error.set(this.menuApi.mensajeDeError(err));
       },
     });
 
@@ -61,7 +60,7 @@ export class PlatoForm implements OnInit {
           });
         },
         error: (err: HttpErrorResponse) => {
-          this.error.set(mensajeDeError(err));
+          this.error.set(this.menuApi.mensajeDeError(err));
         },
       });
     }
@@ -88,7 +87,7 @@ export class PlatoForm implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.guardando.set(false);
-        this.error.set(mensajeDeError(err));
+        this.error.set(this.menuApi.mensajeDeError(err));
       },
     });
   }

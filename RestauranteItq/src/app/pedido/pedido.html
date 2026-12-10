@@ -1,1 +1,116 @@
-<p>pedido works!</p>
+<div class="pedido-wrap">
+  <h1>Tu pedido</h1>
+
+  @if (pedidoEnviado(); as enviado) {
+    <section class="card confirmacion-card">
+      <h2>¡Pedido #{{ enviado.id }} enviado!</h2>
+      <p>
+        Mesa <strong>{{ enviado.mesa }}</strong> · Estado:
+        <span class="estado-pill">{{ enviado.estado }}</span>
+      </p>
+      <p class="confirmacion-total">Total: <strong>{{ enviado.total | currency }}</strong></p>
+      @if (enviado.observacion) {
+        <p class="texto-suave">Observación: {{ enviado.observacion }}</p>
+      }
+      <p class="texto-suave">Un mesero confirmará tu pedido en breve.</p>
+      <div class="confirmacion-acciones">
+        <button type="button" (click)="pedidoEnviado.set(null)" routerLink="/carta">
+          Pedir algo más
+        </button>
+        <button type="button" class="btn-secundario" routerLink="/">Volver al inicio</button>
+      </div>
+    </section>
+  } @else if (carrito.items().length === 0) {
+    <section class="card vacio-card">
+      <p>Tu carrito está vacío.</p>
+      <button type="button" routerLink="/carta">Ir a la carta</button>
+    </section>
+  } @else {
+    @if (error()) {
+      <p class="alerta-error" role="alert">{{ error() }}</p>
+    }
+
+    <section class="card lista-card">
+      @for (item of carrito.items(); track item.plato.id) {
+        <article class="fila-item">
+          <div class="item-info">
+            <strong>{{ item.plato.nombre }}</strong>
+            <span class="item-precio">{{ item.plato.precio | currency }} c/u</span>
+          </div>
+
+          <div class="item-controles">
+            <button
+              type="button"
+              class="btn-secundario btn-qty"
+              aria-label="Restar uno"
+              (click)="carrito.cambiar(item.plato.id, -1)"
+            >
+              −
+            </button>
+            <span class="qty-valor">{{ item.cantidad }}</span>
+            <button
+              type="button"
+              class="btn-qty"
+              aria-label="Sumar uno"
+              (click)="carrito.cambiar(item.plato.id, 1)"
+            >
+              +
+            </button>
+          </div>
+
+          <span class="item-subtotal">{{ item.plato.precio * item.cantidad | currency }}</span>
+
+          <button
+            type="button"
+            class="btn-peligro btn-sm"
+            (click)="carrito.quitar(item.plato.id)"
+          >
+            Quitar
+          </button>
+        </article>
+      }
+    </section>
+
+    <section class="card resumen-card">
+      <div class="resumen-fila">
+        <span>Total ({{ carrito.cantidad() }} {{ carrito.cantidad() === 1 ? 'plato' : 'platos' }})</span>
+        <strong class="total-valor">{{ carrito.total() | currency }}</strong>
+      </div>
+
+      <label class="obs-campo">
+        Observación para la cocina
+        <textarea
+          rows="2"
+          maxlength="200"
+          placeholder="Ej: sin ají, poco arroz…"
+          [value]="observacion()"
+          (input)="observacion.set($any($event.target).value)"
+        ></textarea>
+      </label>
+
+      <p class="mesa-info" [class.mesa-sin-qr]="!carrito.mesa()">
+        @if (carrito.mesa()) {
+          Se enviará a la <strong>mesa {{ carrito.mesa() }}</strong>
+        } @else {
+          Sin mesa: escanea el QR de tu mesa para enviar el pedido
+        }
+      </p>
+
+      <div class="resumen-acciones">
+        <button
+          type="button"
+          [disabled]="enviando() || !carrito.mesa()"
+          (click)="enviarPedido()"
+        >
+          {{ enviando() ? 'Enviando…' : 'Enviar a la cocina' }}
+        </button>
+        <button type="button" class="btn-secundario" routerLink="/carta">
+          Seguir pidiendo
+        </button>
+        <button type="button" class="btn-peligro" [disabled]="enviando()" (click)="carrito.vaciar()">
+          Vaciar carrito
+        </button>
+      </div>
+    </section>
+  }
+</div>
