@@ -1,4 +1,5 @@
 using System.Text;
+using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -7,17 +8,35 @@ using RestApi.Endpoints;
 using RestApi.Entidades;
 using RestApi.Negocio;
 
+// Carga variables desde .env si existe (sin fallar en producción cuando se usan variables de entorno del servidor)
+Env.TraversePath().Load();
+
 var builder = WebApplication.CreateBuilder(args);
 
-var cn = builder.Configuration
-    .GetConnectionString("ConexionRestaurante");
+var cn = builder.Configuration.GetConnectionString("ConexionRestaurante");
+if (string.IsNullOrWhiteSpace(cn))
+    cn = builder.Configuration["DB_CONNECTION"];
+
+if (string.IsNullOrWhiteSpace(cn))
+    throw new InvalidOperationException(
+        "Falta la cadena de conexión 'ConexionRestaurante'. Configúrala en RestApi/.env o como variable de entorno.");
 
 // 1. Inyectamos las dependencias desde nuestra nueva clase de extensión
 builder.Services.AgregarServiciosRestaurante();
 
-builder.Services.AddDbContext<RestauranteContext>(
-    o => o.UseMySql(cn, ServerVersion.AutoDetect(cn))
-          .LogTo(Console.WriteLine, LogLevel.Information));
+builder.Services.AddDbContext<RestauranteContext>(o =>
+{
+    o.UseMySql(cn, ServerVersion.AutoDetect(cn), mySql =>
+        mySql.EnableRetryOnFailure(
+            maxRetryCount: 5,
+            maxRetryDelay: TimeSpan.FromSeconds(10),
+            errorNumbersToAdd: null));
+
+    if (builder.Environment.IsDevelopment())
+    {
+        o.LogTo(Console.WriteLine, LogLevel.Information);
+    }
+});
 
 // NUEVO: servicios de usuarios
 builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
