@@ -2,11 +2,12 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { plato } from '../models/plato';
 import { mensajeDeError as formatearError } from './pedidos-api';
+import { API_URL } from '../config/api';
 
 @Injectable({ providedIn: 'root' })
 export class MenuApi {
   private http = inject(HttpClient);
-  private url = 'http://restaurantehmpq.runasp.net/platos';
+  private url = `${API_URL}/platos`;
 
   platos() {
     return this.http.get<plato[]>(this.url);

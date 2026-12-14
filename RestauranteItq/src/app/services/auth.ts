@@ -2,11 +2,12 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { tap } from 'rxjs';
 import { LoginRespuesta, Usuario } from '../models/auth';
+import { API_URL } from '../config/api';
 
 @Injectable({ providedIn: 'root' })
 export class Auth {
   private http = inject(HttpClient);
-  private url = 'http://restaurantehmpq.runasp.net/auth';
+  private url = `${API_URL}/auth`;
 
   // Quién inició sesión (null = nadie). Se lee al abrir la app solo si sigue vigente.
   usuario = signal<Usuario | null>(this.leerUsuario());

@@ -80,9 +80,18 @@ builder.Services
         };
     });
 
+var origenesCors = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
+if (origenesCors is null || origenesCors.Length == 0)
+{
+    var origenesTexto = builder.Configuration["Cors:AllowedOrigins"];
+    origenesCors = string.IsNullOrWhiteSpace(origenesTexto)
+        ? ["http://localhost:4200"]
+        : origenesTexto.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+}
+
 builder.Services.AddCors(o =>
     o.AddPolicy("Angular", p => p
-        .WithOrigins("http://localhost:4200")
+        .WithOrigins(origenesCors)
         .AllowAnyHeader()
         .AllowAnyMethod()));
 

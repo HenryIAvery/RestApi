@@ -2,11 +2,12 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { categorias } from '../models/categorias';
 import { plato } from '../models/plato';
+import { API_URL } from '../config/api';
 
 @Injectable({ providedIn: 'root' })
 export class CategoriasApi {
   private http = inject(HttpClient);
-  private url = 'http://restaurantehmpq.runasp.net/categorias';
+  private url = `${API_URL}/categorias`;
 
   categorias() {
     return this.http.get<categorias[]>(this.url);

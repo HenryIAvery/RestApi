@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Auth } from '../services/auth';
 import { Usuario } from '../models/auth';
+import { API_URL } from '../config/api';
 
 @Component({
   selector: 'app-panel',
@@ -17,7 +18,7 @@ export class Panel {
   auth = inject(Auth);
 
   // Ruta protegida de la API: solo responde 200 si llega el token
-  yo = toSignal(this.http.get<Usuario>('http://restaurantehmpq.runasp.net/auth/yo'));
+  yo = toSignal(this.http.get<Usuario>(`${API_URL}/auth/yo`));
 
   salir() {
     this.auth.salir();

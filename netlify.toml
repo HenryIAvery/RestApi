@@ -3,6 +3,14 @@
   command = "npm run build"
   publish = "dist/RestauranteItq/browser"
 
+# Proxy hacia la API para evitar Mixed Content (HTTPS -> HTTP) y CORS en Netlify
+[[redirects]]
+  from = "/api/*"
+  to = "http://restaurantehmpq.runasp.net/:splat"
+  status = 200
+  force = true
+
+# Fallback SPA para rutas de Angular (/menu, /login, /reporte, etc.)
 [[redirects]]
   from = "/*"
   to = "/index.html"

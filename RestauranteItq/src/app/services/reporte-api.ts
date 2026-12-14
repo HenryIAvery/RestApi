@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { API_URL } from '../config/api';
 
 export interface PlatoVendido {
   plato: string;
@@ -24,7 +25,7 @@ export interface ReporteDia {
 @Injectable({ providedIn: 'root' })
 export class ReporteApi {
   private http = inject(HttpClient);
-  private url = 'http://restaurantehmpq.runasp.net/reportes';
+  private url = `${API_URL}/reportes`;
 
   delDia(fecha?: string) {
     const q = fecha ? `?fecha=${fecha}` : '';

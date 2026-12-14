@@ -1,11 +1,12 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { CrearPedidoRequest, Pedido } from '../models/pedido';
+import { API_URL } from '../config/api';
 
 @Injectable({ providedIn: 'root' })
 export class PedidosApi {
   private http = inject(HttpClient);
-  private url = 'http://restaurantehmpq.runasp.net/pedidos';
+  private url = `${API_URL}/pedidos`;
 
   crear(req: CrearPedidoRequest) {
     return this.http.post<Pedido>(this.url, req);
