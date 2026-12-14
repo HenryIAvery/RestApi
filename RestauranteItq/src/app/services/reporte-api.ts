@@ -24,7 +24,7 @@ export interface ReporteDia {
 @Injectable({ providedIn: 'root' })
 export class ReporteApi {
   private http = inject(HttpClient);
-  private url = 'http://localhost:5260/reportes';
+  private url = 'http://restaurantehmpq.runasp.net/reportes';
 
   delDia(fecha?: string) {
     const q = fecha ? `?fecha=${fecha}` : '';

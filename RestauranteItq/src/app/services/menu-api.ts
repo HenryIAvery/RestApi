@@ -6,7 +6,7 @@ import { mensajeDeError as formatearError } from './pedidos-api';
 @Injectable({ providedIn: 'root' })
 export class MenuApi {
   private http = inject(HttpClient);
-  private url = 'http://localhost:5260/platos';
+  private url = 'http://restaurantehmpq.runasp.net/platos';
 
   platos() {
     return this.http.get<plato[]>(this.url);

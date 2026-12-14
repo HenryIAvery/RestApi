@@ -6,7 +6,7 @@ import { LoginRespuesta, Usuario } from '../models/auth';
 @Injectable({ providedIn: 'root' })
 export class Auth {
   private http = inject(HttpClient);
-  private url = 'http://localhost:5260/auth';
+  private url = 'http://restaurantehmpq.runasp.net/auth';
 
   // Quién inició sesión (null = nadie). Se lee al abrir la app solo si sigue vigente.
   usuario = signal<Usuario | null>(this.leerUsuario());

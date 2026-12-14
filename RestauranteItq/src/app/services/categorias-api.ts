@@ -6,7 +6,7 @@ import { plato } from '../models/plato';
 @Injectable({ providedIn: 'root' })
 export class CategoriasApi {
   private http = inject(HttpClient);
-  private url = 'http://localhost:5260/categorias';
+  private url = 'http://restaurantehmpq.runasp.net/categorias';
 
   categorias() {
     return this.http.get<categorias[]>(this.url);

@@ -5,7 +5,7 @@ import { CrearPedidoRequest, Pedido } from '../models/pedido';
 @Injectable({ providedIn: 'root' })
 export class PedidosApi {
   private http = inject(HttpClient);
-  private url = 'http://localhost:5260/pedidos';
+  private url = 'http://restaurantehmpq.runasp.net/pedidos';
 
   crear(req: CrearPedidoRequest) {
     return this.http.post<Pedido>(this.url, req);
