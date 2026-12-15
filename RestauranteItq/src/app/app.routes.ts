@@ -56,6 +56,11 @@ export const routes: Routes = [
   { path: 'admin/platos', component: AdminPlatos, ...soloAdmin },
   { path: 'admin/platos/nuevo', component: PlatoForm, ...soloAdmin },
   { path: 'admin/platos/:id', component: PlatoForm, ...soloAdmin },
-  { path: 'admin/mesas', component: AdminMesas, ...soloAdmin },
+  {
+    path: 'admin/mesas',
+    component: AdminMesas,
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Administrador', 'Mesero'] },
+  },
   { path: 'admin/usuarios', component: AdminUsuarios, ...soloAdmin },
 ];

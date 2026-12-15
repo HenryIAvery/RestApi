@@ -5,6 +5,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Mesa, MesasApi } from '../../services/mesas-api';
 import { mensajeDeError } from '../../services/pedidos-api';
 import { ToastService } from '../../services/toast';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-admin-mesas',
@@ -16,6 +17,7 @@ export class AdminMesas {
   private api = inject(MesasApi);
   private toast = inject(ToastService);
   private destroyRef = inject(DestroyRef);
+  auth = inject(Auth);
 
   mesas = signal<Mesa[]>([]);
   cargando = signal(false);
@@ -158,6 +160,10 @@ export class AdminMesas {
   cerrarQr() {
     this.mesaQr.set(null);
     this.liberarQrUrl();
+  }
+
+  urlDestinoQr(numero: number): string {
+    return `${window.location.origin}/menu?mesa=${numero}`;
   }
 
   private liberarQrUrl() {

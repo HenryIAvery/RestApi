@@ -167,6 +167,13 @@
   color: var(--texto-secundario);
 }
 
+.qr-url {
+  margin-top: 4px;
+  font-size: 0.74rem;
+  color: var(--texto-suave);
+  word-break: break-all;
+}
+
 .qr-acciones {
   display: flex;
   flex-wrap: wrap;

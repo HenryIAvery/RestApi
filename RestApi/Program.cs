@@ -50,6 +50,8 @@ builder.Services.AddScoped<AuthServicio>();
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy("SoloAdmin",
         p => p.RequireRole(Roles.Administrador))
+    .AddPolicy("AdminOMesero",
+        p => p.RequireRole(Roles.Administrador, Roles.Mesero))
     .AddPolicy("Personal",
         p => p.RequireRole(Roles.Administrador,
                            Roles.Mesero, Roles.Cocina));

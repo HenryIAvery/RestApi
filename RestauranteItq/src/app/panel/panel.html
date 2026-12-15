@@ -16,13 +16,13 @@
     <div class="panel-acciones">
       @if (auth.tieneRol('Mesero', 'Administrador')) {
         <button type="button" routerLink="/mesero">Mesero</button>
+        <button type="button" routerLink="/admin/mesas">Mesas y códigos QR</button>
       }
       @if (auth.tieneRol('Cocina', 'Administrador')) {
         <button type="button" routerLink="/cocina">Cocina</button>
       }
       @if (auth.tieneRol('Administrador')) {
         <button type="button" routerLink="/admin/platos">Administrar carta</button>
-        <button type="button" routerLink="/admin/mesas">Mesas y códigos QR</button>
         <button type="button" routerLink="/admin/usuarios">Gestionar personal</button>
         <button type="button" routerLink="/reporte">Reporte del día</button>
       }

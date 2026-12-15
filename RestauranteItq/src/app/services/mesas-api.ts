@@ -32,6 +32,10 @@ export class MesasApi {
   }
 
   obtenerQr(id: number) {
-    return this.http.get(`${this.url}/${id}/qr`, { responseType: 'blob' });
+    const urlMenu = `${window.location.origin}/menu`;
+    return this.http.get(`${this.url}/${id}/qr`, {
+      params: { urlMenu },
+      responseType: 'blob',
+    });
   }
 }

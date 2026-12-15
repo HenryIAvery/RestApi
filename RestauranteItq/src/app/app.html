@@ -52,13 +52,13 @@
         }
         @if (auth.tieneRol('Mesero', 'Administrador')) {
           <a routerLink="/mesero" routerLinkActive="activo" (click)="cerrarMenu()">Mesero</a>
+          <a routerLink="/admin/mesas" routerLinkActive="activo" (click)="cerrarMenu()">Mesas / QR</a>
         }
         @if (auth.tieneRol('Cocina', 'Administrador')) {
           <a routerLink="/cocina" routerLinkActive="activo" (click)="cerrarMenu()">Cocina</a>
         }
         @if (auth.tieneRol('Administrador')) {
           <a routerLink="/admin/platos" routerLinkActive="activo" (click)="cerrarMenu()">Platos</a>
-          <a routerLink="/admin/mesas" routerLinkActive="activo" (click)="cerrarMenu()">Mesas / QR</a>
           <a routerLink="/admin/usuarios" routerLinkActive="activo" (click)="cerrarMenu()">Personal</a>
           <a routerLink="/reporte" routerLinkActive="activo" (click)="cerrarMenu()">Reporte</a>
         }

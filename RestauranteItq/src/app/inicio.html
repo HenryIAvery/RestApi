@@ -68,6 +68,9 @@
             <button type="button" class="btn-secundario" routerLink="/mesero">
               Tablero de mesero
             </button>
+            <button type="button" class="btn-secundario" routerLink="/admin/mesas">
+              Mesas y códigos QR
+            </button>
           }
           @if (auth.tieneRol('Cocina', 'Administrador')) {
             <button type="button" class="btn-secundario" routerLink="/cocina">
@@ -75,9 +78,6 @@
             </button>
           }
           @if (auth.tieneRol('Administrador')) {
-            <button type="button" class="btn-secundario" routerLink="/admin/mesas">
-              Mesas y códigos QR
-            </button>
             <button type="button" class="btn-secundario" routerLink="/admin/usuarios">
               Gestionar personal
             </button>

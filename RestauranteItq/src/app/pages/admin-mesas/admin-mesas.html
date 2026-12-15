@@ -71,6 +71,7 @@
 
           <strong class="qr-mesa-titulo">Mesa {{ m.numero }}</strong>
           <p class="qr-indicacion">Escanea el código para ver la carta y enviar tu pedido.</p>
+          <small class="qr-url no-print">{{ urlDestinoQr(m.numero) }}</small>
         </div>
 
         <div class="qr-acciones no-print">
@@ -113,8 +114,12 @@
 
           <div class="mesa-item-acciones">
             <button type="button" class="btn-sm" (click)="verQr(m)">Ver QR</button>
-            <button type="button" class="btn-secundario btn-sm" (click)="editar(m)">Editar</button>
-            <button type="button" class="btn-peligro btn-sm" (click)="eliminar(m)">Eliminar</button>
+            @if (auth.tieneRol('Administrador')) {
+              <button type="button" class="btn-secundario btn-sm" (click)="editar(m)">Editar</button>
+              <button type="button" class="btn-peligro btn-sm" (click)="eliminar(m)">
+                Eliminar
+              </button>
+            }
           </div>
         </article>
       } @empty {
