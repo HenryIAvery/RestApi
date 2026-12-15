@@ -1,69 +1,157 @@
-<h1>Carta de platillos</h1>
+<div class="carta-wrap">
+  <h1>Carta de platillos</h1>
 
-@if (carrito.mesa()) {
-  <p class="mesa">Mesa {{ carrito.mesa() }}</p>
-}
+  @if (carrito.mesa()) {
+    <p class="mesa">Mesa {{ carrito.mesa() }}</p>
+  }
 
-@if (carrito.cantidad() > 0) {
-  <section class="card barra-carrito">
-    <div class="barra-carrito-info">
-      <strong>{{ carrito.cantidad() }} {{ carrito.cantidad() === 1 ? 'plato' : 'platos' }} en tu pedido</strong>
-      <span class="barra-carrito-total">Total: {{ carrito.total() | currency }}</span>
-    </div>
-    <div class="barra-carrito-acciones">
-      <button type="button" routerLink="/pedido">Ver pedido</button>
-      <button type="button" class="btn-peligro" (click)="carrito.vaciar()">Vaciar</button>
-    </div>
-  </section>
-}
-
-<section class="menu">
-  @for (p of platos(); track p.id) {
-    <article class="card plato-card">
-      <div class="plato-info">
-        <h2>{{ p.nombre }}</h2>
-        <p>{{ p.descripcion }}</p>
-        <p class="plato-precio">
-          <b>{{ p.precio | currency }}</b>
-          <span class="plato-cat">· {{ p.categoria }}</span>
-        </p>
-      </div>
-
-      <div class="plato-controles">
-        @if (carrito.cantidadDe(p.id); as cant) {
-          <div class="selector-cantidad">
-            <button
-              type="button"
-              class="btn-secundario btn-qty"
-              aria-label="Restar uno"
-              (click)="carrito.cambiar(p.id, -1)"
-            >
-              −
-            </button>
-            <span class="qty-valor">{{ cant }}</span>
-            <button
-              type="button"
-              class="btn-qty"
-              aria-label="Sumar uno"
-              (click)="carrito.cambiar(p.id, 1)"
-            >
-              +
-            </button>
-          </div>
-          <span class="subtotal">{{ p.precio * cant | currency }}</span>
-        } @else {
-          <button type="button" class="btn-agregar" (click)="carrito.agregar(p)">
-            Agregar al carrito
+  <!-- Buscador, orden y chips de categorías -->
+  <section class="card filtros-card" aria-label="Filtros de la carta">
+    <div class="filtros-fila">
+      <div class="buscador-box">
+        <span class="buscador-icono" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          class="buscador-input"
+          placeholder="Buscar platillo, ingrediente o categoría…"
+          aria-label="Buscar platillo"
+          [value]="busqueda()"
+          (input)="busqueda.set($any($event.target).value)"
+        />
+        @if (busqueda()) {
+          <button
+            type="button"
+            class="btn-limpiar-input"
+            aria-label="Borrar búsqueda"
+            (click)="busqueda.set('')"
+          >
+            ×
           </button>
         }
       </div>
-    </article>
-  } @empty {
-    <p class="vacio">Cargando el menú o no hay platillos en esta categoría…</p>
-  }
-</section>
 
-<div class="acciones-pie">
-  <button type="button" routerLink="/categorias">Ver Categorías</button>
-  <button type="button" class="btn-secundario" routerLink="/">Inicio</button>
+      <label class="orden-box">
+        <span class="sr-only">Ordenar por</span>
+        <select
+          class="orden-select"
+          [value]="orden()"
+          (change)="orden.set($any($event.target).value)"
+        >
+          <option value="defecto">Orden: Destacado</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="nombre">Nombre: A → Z</option>
+        </select>
+      </label>
+    </div>
+
+    @if (categorias().length > 0) {
+      <div class="chips-wrap" role="tablist" aria-label="Categorías">
+        <button
+          type="button"
+          class="chip"
+          [class.chip-activa]="categoriaSeleccionada() === null"
+          (click)="seleccionarCategoria(null)"
+        >
+          Todas
+        </button>
+        @for (cat of categorias(); track cat.id) {
+          <button
+            type="button"
+            class="chip"
+            [class.chip-activa]="categoriaSeleccionada() === cat.id"
+            (click)="seleccionarCategoria(cat.id)"
+          >
+            {{ cat.nombre }}
+          </button>
+        }
+      </div>
+    }
+
+    @if (hayFiltrosActivos()) {
+      <div class="filtros-meta">
+        <span>Mostrando {{ platosFiltrados().length }} de {{ platos().length }} platillos</span>
+        <button type="button" class="btn-link" (click)="limpiarFiltros()">Limpiar filtros</button>
+      </div>
+    }
+  </section>
+
+  <section class="menu">
+    @for (p of platosFiltrados(); track p.id) {
+      <article class="card plato-card">
+        <div class="plato-info">
+          <div class="plato-cabecera">
+            <h2>{{ p.nombre }}</h2>
+            <span class="plato-cat-pill">{{ p.categoria }}</span>
+          </div>
+          <p class="plato-desc">{{ p.descripcion }}</p>
+          <p class="plato-precio">
+            <b>{{ p.precio | currency }}</b>
+          </p>
+        </div>
+
+        <div class="plato-controles">
+          @if (carrito.cantidadDe(p.id); as cant) {
+            <div class="selector-cantidad">
+              <button
+                type="button"
+                class="btn-secundario btn-qty"
+                aria-label="Restar uno"
+                (click)="carrito.cambiar(p.id, -1)"
+              >
+                −
+              </button>
+              <span class="qty-valor">{{ cant }}</span>
+              <button
+                type="button"
+                class="btn-qty"
+                aria-label="Sumar uno"
+                (click)="carrito.cambiar(p.id, 1)"
+              >
+                +
+              </button>
+            </div>
+            <span class="subtotal">{{ p.precio * cant | currency }}</span>
+          } @else {
+            <button type="button" class="btn-agregar" (click)="agregarPlato(p)">
+              + Agregar
+            </button>
+          }
+        </div>
+      </article>
+    } @empty {
+      <div class="card vacio-box">
+        @if (platos().length === 0) {
+          <p class="vacio">Cargando el menú de Savia Migaja…</p>
+        } @else {
+          <p class="vacio">No encontramos platillos con esos filtros.</p>
+          <button type="button" class="btn-secundario" (click)="limpiarFiltros()">
+            Ver toda la carta
+          </button>
+        }
+      </div>
+    }
+  </section>
+
+  <div class="acciones-pie">
+    <button type="button" class="btn-secundario" routerLink="/">Volver al inicio</button>
+  </div>
 </div>
+
+<!-- Barra flotante inferior del carrito -->
+@if (carrito.cantidad() > 0) {
+  <aside class="carrito-flotante" aria-label="Resumen rápido del pedido">
+    <div class="carrito-flotante-inner">
+      <div class="barra-carrito-info">
+        <strong>
+          {{ carrito.cantidad() }} {{ carrito.cantidad() === 1 ? 'plato' : 'platos' }} en tu pedido
+        </strong>
+        <span class="barra-carrito-total">Total: {{ carrito.total() | currency }}</span>
+      </div>
+      <div class="barra-carrito-acciones">
+        <button type="button" routerLink="/pedido">Ver pedido</button>
+        <button type="button" class="btn-peligro btn-sm" (click)="vaciarCarrito()">Vaciar</button>
+      </div>
+    </div>
+  </aside>
+}

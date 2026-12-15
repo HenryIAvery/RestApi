@@ -1,25 +1,41 @@
 :root {
-  --bg-principal: #18171a;
-  --bg-secundario: #201e22;
-  --surface: #262429;
-  --surface-elevated: #2f2c33;
-  --border: #3d3842;
-  --border-suave: #302c34;
+  /* Paleta Bistró Nocturno: Negro cálido + Gris carbón + Vino profundo */
+  --bg-principal: #0e0d0f;
+  --bg-secundario: #151417;
+  --surface: #1c1b1f;
+  --surface-elevated: #252429;
+  --carbon: #35343b;
+  --carbon-claro: #52505a;
+  --carbon-brillo: #d2cfd8;
 
-  --vino: #7c2338;
-  --vino-hover: #962c45;
-  --vino-suave: rgba(124, 35, 56, 0.22);
+  --border: #2e2d33;
+  --border-suave: #232228;
 
-  --texto-principal: #f0ece9;
-  --texto-secundario: #beb7bd;
-  --texto-suave: #928b92;
+  --vino: #7a1f34;
+  --vino-hover: #962842;
+  --vino-suave: rgba(122, 31, 52, 0.22);
+  --vino-borde: rgba(150, 40, 66, 0.48);
+
+  --texto-principal: #f3f1f5;
+  --texto-secundario: #b8b4be;
+  --texto-suave: #85818c;
+
+  --exito: #4e7d61;
+  --exito-bg: rgba(78, 125, 97, 0.18);
+  --exito-border: #4e7d61;
+  --exito-texto: #b9e0c8;
 
   --error-bg: rgba(168, 46, 62, 0.18);
   --error-border: #b84252;
   --error-texto: #f5b8bf;
 
-  --radio: 8px;
-  --sombra: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --radio: 12px;
+  --radio-sm: 8px;
+  --sombra: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --sombra-suave: 0 4px 16px rgba(0, 0, 0, 0.24);
 }
 
 *,
@@ -34,23 +50,23 @@ body {
   padding: 0;
   min-height: 100%;
   background-color: var(--bg-principal);
+  background-image: radial-gradient(
+    ellipse 80% 45% at 50% -10%,
+    rgba(122, 31, 52, 0.14),
+    transparent 70%
+  );
+  background-attachment: fixed;
   color: var(--texto-principal);
-  font-family:
-    'Segoe UI',
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    Roboto,
-    sans-serif;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
 h1 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.4vw, 2.55rem);
   font-weight: 700;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
   text-align: center;
   color: var(--texto-principal);
   margin: 0 0 28px;
@@ -59,11 +75,11 @@ h1 {
 h1::after {
   content: '';
   display: block;
-  width: 64px;
+  width: 56px;
   height: 3px;
   margin: 14px auto 0;
-  border-radius: 2px;
-  background: var(--vino);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--carbon-claro), var(--vino-hover), var(--carbon-claro));
 }
 
 .card {
@@ -81,21 +97,24 @@ button {
   padding: 10px 22px;
   background: var(--vino);
   border: 1px solid var(--vino);
-  border-radius: 6px;
+  border-radius: var(--radio-sm);
   color: var(--texto-principal);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 600;
+  letter-spacing: 0.15px;
   cursor: pointer;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
+    box-shadow 0.2s ease,
     transform 0.15s ease;
 }
 
 button:hover:not(:disabled) {
   background: var(--vino-hover);
   border-color: var(--vino-hover);
+  box-shadow: 0 6px 18px rgba(122, 31, 52, 0.32);
   transform: translateY(-1px);
 }
 
@@ -104,29 +123,42 @@ button:active:not(:disabled) {
 }
 
 button:disabled {
-  opacity: 0.55;
+  opacity: 0.52;
   cursor: not-allowed;
 }
 
 .btn-secundario {
   background: var(--surface-elevated);
-  border-color: var(--border);
+  border-color: var(--carbon);
   color: var(--texto-principal);
 }
 
 .btn-secundario:hover:not(:disabled) {
-  background: #3a3640;
-  border-color: #544e5b;
+  background: var(--carbon);
+  border-color: var(--carbon-claro);
+  box-shadow: var(--sombra-suave);
 }
 
 .btn-peligro {
   background: transparent;
-  border-color: var(--vino);
+  border-color: var(--vino-borde);
   color: #e8b4bf;
 }
 
 .btn-peligro:hover:not(:disabled) {
   background: var(--vino-suave);
   border-color: var(--vino-hover);
+  color: var(--texto-principal);
+  box-shadow: none;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--vino);
   color: var(--texto-principal);
 }

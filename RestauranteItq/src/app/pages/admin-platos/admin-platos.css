@@ -82,7 +82,7 @@
 }
 
 .plato-precio {
-  color: #e6c6b8;
+  color: var(--carbon-brillo);
   font-weight: 700;
   white-space: nowrap;
 }

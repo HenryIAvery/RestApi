@@ -12,6 +12,10 @@ export class PedidosApi {
     return this.http.post<Pedido>(this.url, req);
   }
 
+  estado(id: number) {
+    return this.http.get<Pedido>(`${this.url}/${id}/estado`);
+  }
+
   activos() {
     return this.http.get<Pedido[]>(`${this.url}/activos`);
   }

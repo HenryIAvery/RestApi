@@ -25,7 +25,7 @@
 
 .btn-categoria:hover {
   background: var(--surface-elevated);
-  border-color: #544e5b;
+  border-color: var(--carbon-claro);
   border-left-color: var(--vino-hover);
 }
 

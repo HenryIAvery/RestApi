@@ -7,6 +7,8 @@ import { Reporte } from './reporte/reporte';
 import { Login } from './login/login';
 import { Panel } from './panel/panel';
 import { AdminPlatos } from './pages/admin-platos/admin-platos';
+import { AdminMesas } from './pages/admin-mesas/admin-mesas';
+import { AdminUsuarios } from './pages/admin-usuarios/admin-usuarios';
 import { PlatoForm } from './pages/plato-form/plato-form';
 import { Mesero } from './pages/mesero/mesero';
 import { Cocina } from './pages/cocina/cocina';
@@ -54,4 +56,6 @@ export const routes: Routes = [
   { path: 'admin/platos', component: AdminPlatos, ...soloAdmin },
   { path: 'admin/platos/nuevo', component: PlatoForm, ...soloAdmin },
   { path: 'admin/platos/:id', component: PlatoForm, ...soloAdmin },
+  { path: 'admin/mesas', component: AdminMesas, ...soloAdmin },
+  { path: 'admin/usuarios', component: AdminUsuarios, ...soloAdmin },
 ];

@@ -1,31 +1,114 @@
 <div class="pedido-wrap">
   <h1>Tu pedido</h1>
 
-  @if (pedidoEnviado(); as enviado) {
-    <section class="card confirmacion-card">
-      <h2>¡Pedido #{{ enviado.id }} enviado!</h2>
-      <p>
-        Mesa <strong>{{ enviado.mesa }}</strong> · Estado:
-        <span class="estado-pill">{{ enviado.estado }}</span>
-      </p>
-      <p class="confirmacion-total">Total: <strong>{{ enviado.total | currency }}</strong></p>
-      @if (enviado.observacion) {
-        <p class="texto-suave">Observación: {{ enviado.observacion }}</p>
-      }
-      <p class="texto-suave">Un mesero confirmará tu pedido en breve.</p>
-      <div class="confirmacion-acciones">
-        <button type="button" (click)="pedidoEnviado.set(null)" routerLink="/carta">
-          Pedir algo más
+  <!-- Aviso compacto si el cliente tiene un pedido en curso mientras arma otro carrito -->
+  @if (pedidoEnviado(); as activo) {
+    @if (!mostrarSeguimiento() && carrito.items().length > 0) {
+      <section class="card banner-seguimiento">
+        <div class="banner-info">
+          <strong>Pedido #{{ activo.id }} en seguimiento</strong>
+          <span class="estado-pill">{{ pasoActual().titulo }}</span>
+        </div>
+        <button type="button" class="btn-secundario btn-sm" (click)="mostrarSeguimiento.set(true)">
+          Ver estado en vivo
         </button>
-        <button type="button" class="btn-secundario" routerLink="/">Volver al inicio</button>
-      </div>
-    </section>
-  } @else if (carrito.items().length === 0) {
+      </section>
+    }
+  }
+
+  <!-- Seguimiento en vivo del pedido -->
+  @if (pedidoEnviado(); as enviado) {
+    @if (mostrarSeguimiento() || carrito.items().length === 0) {
+      <section
+        class="card confirmacion-card"
+        [class.pedido-entregado]="enviado.estado === 'Entregado'"
+      >
+        <div class="seguimiento-head">
+          <div>
+            <span class="seguimiento-tag">Seguimiento en vivo</span>
+            <h2>Pedido #{{ enviado.id }} · Mesa {{ enviado.mesa }}</h2>
+          </div>
+          <span
+            class="estado-pill"
+            [class.estado-entregado]="enviado.estado === 'Entregado'"
+          >
+            {{ pasoActual().titulo }}
+          </span>
+        </div>
+
+        <p class="paso-mensaje">{{ pasoActual().detalle }}</p>
+
+        <!-- Barra de progreso -->
+        <div class="progreso-pista" aria-hidden="true">
+          <div class="progreso-relleno" [style.width.%]="porcentajeProgreso()"></div>
+        </div>
+
+        <ol class="stepper" aria-label="Etapas del pedido">
+          @for (paso of pasos; track paso.clave; let i = $index) {
+            <li
+              class="step"
+              [class.step-completado]="i < indicePasoActual()"
+              [class.step-actual]="i === indicePasoActual()"
+            >
+              <span class="step-circulo">
+                @if (i < indicePasoActual() || enviado.estado === 'Entregado') {
+                  ✓
+                } @else {
+                  {{ i + 1 }}
+                }
+              </span>
+              <span class="step-label">{{ paso.titulo }}</span>
+            </li>
+          }
+        </ol>
+
+        <div class="seguimiento-resumen">
+          <span>Total del pedido</span>
+          <strong class="confirmacion-total">{{ enviado.total | currency }}</strong>
+        </div>
+
+        @if (enviado.observacion) {
+          <p class="texto-suave">Observación: {{ enviado.observacion }}</p>
+        }
+
+        @if (avisoSeguimiento()) {
+          <p class="aviso-suave">{{ avisoSeguimiento() }}</p>
+        } @else if (enviado.estado !== 'Entregado') {
+          <p class="texto-suave">Actualización automática cada 8 segundos.</p>
+        }
+
+        <div class="confirmacion-acciones">
+          @if (enviado.estado !== 'Entregado') {
+            <button
+              type="button"
+              class="btn-secundario"
+              [disabled]="actualizandoEstado()"
+              (click)="refrescarEstado()"
+            >
+              {{ actualizandoEstado() ? 'Consultando…' : 'Actualizar estado' }}
+            </button>
+          }
+          <button type="button" routerLink="/carta" (click)="mostrarSeguimiento.set(false)">
+            Pedir algo más
+          </button>
+          <button type="button" class="btn-peligro" (click)="cerrarSeguimiento()">
+            Cerrar seguimiento
+          </button>
+        </div>
+      </section>
+    }
+  }
+
+  <!-- Carrito vacío (solo si tampoco hay pedido en seguimiento) -->
+  @if (carrito.items().length === 0 && !pedidoEnviado()) {
     <section class="card vacio-card">
       <p>Tu carrito está vacío.</p>
-      <button type="button" routerLink="/carta">Ir a la carta</button>
+      <button type="button" routerLink="/carta">Explorar la carta</button>
     </section>
-  } @else {
+  }
+
+  <!-- Carrito activo para enviar un nuevo pedido -->
+  @if (carrito.items().length > 0 && !mostrarSeguimiento()) {
     @if (error()) {
       <p class="alerta-error" role="alert">{{ error() }}</p>
     }
@@ -73,7 +156,9 @@
 
     <section class="card resumen-card">
       <div class="resumen-fila">
-        <span>Total ({{ carrito.cantidad() }} {{ carrito.cantidad() === 1 ? 'plato' : 'platos' }})</span>
+        <span>
+          Total ({{ carrito.cantidad() }} {{ carrito.cantidad() === 1 ? 'plato' : 'platos' }})
+        </span>
         <strong class="total-valor">{{ carrito.total() | currency }}</strong>
       </div>
 
@@ -82,7 +167,7 @@
         <textarea
           rows="2"
           maxlength="200"
-          placeholder="Ej: sin ají, poco arroz…"
+          placeholder="Ej: sin ají, término medio, poco arroz…"
           [value]="observacion()"
           (input)="observacion.set($any($event.target).value)"
         ></textarea>
@@ -104,9 +189,7 @@
         >
           {{ enviando() ? 'Enviando…' : 'Enviar a la cocina' }}
         </button>
-        <button type="button" class="btn-secundario" routerLink="/carta">
-          Seguir pidiendo
-        </button>
+        <button type="button" class="btn-secundario" routerLink="/carta">Seguir pidiendo</button>
         <button type="button" class="btn-peligro" [disabled]="enviando()" (click)="carrito.vaciar()">
           Vaciar carrito
         </button>

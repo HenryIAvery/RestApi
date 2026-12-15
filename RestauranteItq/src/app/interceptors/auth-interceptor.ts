@@ -13,7 +13,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(conToken).pipe(
     catchError((err) => {
-      if (err.status === 401) {
+      if (err.status === 401 && !req.url.endsWith('/estado')) {
         auth.salir();
         router.navigate(['/login']);
       }

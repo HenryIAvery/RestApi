@@ -21,6 +21,9 @@ public class PedidoServicio(
         await pedidos.ObtenerPorIdAsync(id)
         ?? throw new KeyNotFoundException($"No existe el pedido {id}.");
 
+    public async Task<PedidoDto> ObtenerEstadoAsync(int id) =>
+        MapearDto(await ObtenerAsync(id));
+
     public async Task<PedidoDto> CrearAsync(CrearPedidoRequest req)
     {
         if (req.Items is null || req.Items.Count == 0)

@@ -26,6 +26,11 @@ public static class PedidoEndpoints
                 Results.Ok(await s.ObtenerAsync(id))))
          .RequireAuthorization("Personal");
 
+        // GET /pedidos/{id}/estado → Público (seguimiento en vivo para el cliente)
+        g.MapGet("/{id:int}/estado", (int id, PedidoServicio s) =>
+            Respuestas.Manejar(async () =>
+                Results.Ok(await s.ObtenerEstadoAsync(id))));
+
         // POST /pedidos → Público (cliente desde el QR) o Mesero; toma el precio de la BD
         g.MapPost("", (CrearPedidoRequest req, PedidoServicio s) =>
             Respuestas.Manejar(async () =>

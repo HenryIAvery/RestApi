@@ -1,0 +1,161 @@
+<div class="usuarios-wrap">
+  <header class="cabecera">
+    <h1>Personal de Savia Migaja</h1>
+    <p class="subtitulo">
+      Crea cuentas de acceso para meseros, cocina y administración sin usar herramientas externas.
+    </p>
+  </header>
+
+  <!-- Resumen por rol -->
+  <section class="kpis">
+    <article class="card kpi">
+      <span class="kpi-label">Total equipo</span>
+      <strong class="kpi-valor">{{ conteos().total }}</strong>
+    </article>
+    <article class="card kpi">
+      <span class="kpi-label">Administradores</span>
+      <strong class="kpi-valor">{{ conteos().admins }}</strong>
+    </article>
+    <article class="card kpi">
+      <span class="kpi-label">Meseros</span>
+      <strong class="kpi-valor">{{ conteos().meseros }}</strong>
+    </article>
+    <article class="card kpi">
+      <span class="kpi-label">Cocina</span>
+      <strong class="kpi-valor">{{ conteos().cocina }}</strong>
+    </article>
+  </section>
+
+  @if (error()) {
+    <p class="alerta-error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="usuarios-layout">
+    <!-- Formulario de registro -->
+    <section class="card form-card">
+      <h2>Registrar integrante</h2>
+      <form (ngSubmit)="registrar()" class="usuario-form">
+        <label class="campo">
+          <span>Nombre completo</span>
+          <input
+            type="text"
+            name="nombre"
+            required
+            placeholder="Ej: Sofía Morales"
+            [ngModel]="nombre()"
+            (ngModelChange)="nombre.set($event)"
+          />
+        </label>
+
+        <label class="campo">
+          <span>Correo electrónico</span>
+          <input
+            type="email"
+            name="correo"
+            required
+            placeholder="sofia@saviamigaja.com"
+            [ngModel]="correo()"
+            (ngModelChange)="correo.set($event)"
+          />
+        </label>
+
+        <label class="campo">
+          <span>Contraseña temporal (mínimo 8 caracteres)</span>
+          <div class="pass-wrap">
+            <input
+              [type]="mostrarPassword() ? 'text' : 'password'"
+              name="password"
+              required
+              minlength="8"
+              placeholder="Mínimo 8 caracteres"
+              [ngModel]="password()"
+              (ngModelChange)="password.set($event)"
+            />
+            <button
+              type="button"
+              class="btn-secundario btn-ver"
+              (click)="mostrarPassword.set(!mostrarPassword())"
+            >
+              {{ mostrarPassword() ? 'Ocultar' : 'Ver' }}
+            </button>
+          </div>
+        </label>
+
+        <label class="campo">
+          <span>Rol asignado</span>
+          <select name="rol" [ngModel]="rol()" (ngModelChange)="rol.set($event)">
+            @for (r of roles; track r) {
+              <option [value]="r">{{ r }}</option>
+            }
+          </select>
+        </label>
+
+        <button type="submit" [disabled]="guardando()">
+          {{ guardando() ? 'Registrando…' : '+ Crear cuenta' }}
+        </button>
+      </form>
+    </section>
+
+    <!-- Lista del equipo -->
+    <section class="card lista-card">
+      <div class="lista-head">
+        <h2>Equipo registrado</h2>
+        <button type="button" class="btn-secundario btn-sm" [disabled]="cargando()" (click)="cargar()">
+          {{ cargando() ? 'Cargando…' : 'Recargar' }}
+        </button>
+      </div>
+
+      <div class="chips-rol">
+        <button
+          type="button"
+          class="chip"
+          [class.chip-activa]="filtroRol() === 'Todos'"
+          (click)="filtroRol.set('Todos')"
+        >
+          Todos
+        </button>
+        @for (r of roles; track r) {
+          <button
+            type="button"
+            class="chip"
+            [class.chip-activa]="filtroRol() === r"
+            (click)="filtroRol.set(r)"
+          >
+            {{ r }}
+          </button>
+        }
+      </div>
+
+      <div class="tabla-scroll">
+        <table class="tabla-usuarios">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Rol</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of usuariosFiltrados(); track u.id) {
+              <tr>
+                <td><strong>{{ u.nombre }}</strong></td>
+                <td class="correo">{{ u.correo }}</td>
+                <td>
+                  <span class="rol-badge" [class]="'rol-badge rol-' + u.rol.toLowerCase()">
+                    {{ u.rol }}
+                  </span>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="3" class="vacio">
+                  {{ cargando() ? 'Cargando personal…' : 'No hay usuarios en esta categoría.' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>

@@ -69,11 +69,11 @@
 }
 
 .tarjeta:nth-child(2) {
-  border-left-color: #7d7782;
+  border-left-color: var(--carbon-claro);
 }
 
 .tarjeta:nth-child(3) {
-  border-left-color: #a67c68;
+  border-left-color: var(--carbon-brillo);
 }
 
 .tarjeta .etiqueta {
@@ -85,7 +85,7 @@
 }
 
 .tarjeta .valor {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 1.9rem;
   font-weight: 700;
   color: var(--texto-principal);
@@ -108,7 +108,7 @@
 }
 
 .panel h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--texto-principal);

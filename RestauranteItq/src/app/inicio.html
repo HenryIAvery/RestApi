@@ -1,33 +1,86 @@
 <div class="inicio-wrap">
-  <header class="inicio-cabecera">
-    <h1>Restaurante ITQ</h1>
-    <p class="subtitulo">Bienvenidos. Selecciona una sección para continuar.</p>
-  </header>
+  <section class="hero">
+    <span class="hero-badge">Cocina de autor · Pedido directo desde tu mesa</span>
+    <h1>Savia Migaja</h1>
+    <p class="hero-lema">
+      Pan recién horneado, fuego lento y platos pensados para compartirse sin prisas.
+    </p>
+    <div class="hero-cta">
+      <button type="button" routerLink="/carta">Explorar la carta</button>
+      <button type="button" class="btn-secundario" routerLink="/categorias">
+        Ver categorías
+      </button>
+    </div>
+  </section>
 
-  <section class="card inicio-grid">
-    <div class="grupo">
-      <h2>Menú y clientes</h2>
+  <section class="pilares">
+    <article class="card pilar">
+      <span class="pilar-etiqueta">01 · En tu mesa</span>
+      <h3>Escanea y ordena</h3>
+      <p>Explora el menú completo desde tu celular y envía tu pedido directo a cocina.</p>
+    </article>
+
+    <article class="card pilar">
+      <span class="pilar-etiqueta">02 · A tu gusto</span>
+      <h3>Personaliza tu plato</h3>
+      <p>Añade observaciones para la cocina antes de confirmar tu orden en segundos.</p>
+    </article>
+
+    <article class="card pilar">
+      <span class="pilar-etiqueta">03 · En tiempo real</span>
+      <h3>Cocina sincronizada</h3>
+      <p>Meseros y cocina trabajan coordinados para llevar cada plato recién hecho.</p>
+    </article>
+  </section>
+
+  <section class="inicio-grid">
+    <div class="card grupo">
+      <div class="grupo-head">
+        <h2>Menú y clientes</h2>
+        <span class="grupo-tag">Público</span>
+      </div>
+      <p class="grupo-desc">Consulta platillos disponibles, filtra por categoría o revisa tu pedido.</p>
       <div class="botones">
-        <button type="button" routerLink="/carta">Ver carta</button>
+        <button type="button" routerLink="/carta">Ver carta completa</button>
         <button type="button" class="btn-secundario" routerLink="/categorias">
-          Ver categorías
+          Explorar categorías
         </button>
-        <button type="button" class="btn-secundario" routerLink="/pedido">Ver pedidos</button>
+        <button type="button" class="btn-secundario" routerLink="/pedido">Revisar mi pedido</button>
       </div>
     </div>
 
-    <div class="grupo">
-      <h2>Personal</h2>
+    <div class="card grupo">
+      <div class="grupo-head">
+        <h2>Equipo Savia Migaja</h2>
+        <span class="grupo-tag">Personal</span>
+      </div>
+      <p class="grupo-desc">
+        @if (auth.usuario(); as u) {
+          Sesión activa como <strong>{{ u.nombre }}</strong> ({{ u.rol }}).
+        } @else {
+          Acceso exclusivo para meseros, cocina y administración del restaurante.
+        }
+      </p>
       <div class="botones">
         @if (auth.usuario(); as u) {
-          <button type="button" [routerLink]="auth.inicio()">Mi pantalla</button>
+          <button type="button" [routerLink]="auth.inicio()">Ir a mi pantalla</button>
           @if (auth.tieneRol('Mesero', 'Administrador')) {
-            <button type="button" class="btn-secundario" routerLink="/mesero">Mesero</button>
+            <button type="button" class="btn-secundario" routerLink="/mesero">
+              Tablero de mesero
+            </button>
           }
           @if (auth.tieneRol('Cocina', 'Administrador')) {
-            <button type="button" class="btn-secundario" routerLink="/cocina">Cocina</button>
+            <button type="button" class="btn-secundario" routerLink="/cocina">
+              Tablero de cocina
+            </button>
           }
           @if (auth.tieneRol('Administrador')) {
+            <button type="button" class="btn-secundario" routerLink="/admin/mesas">
+              Mesas y códigos QR
+            </button>
+            <button type="button" class="btn-secundario" routerLink="/admin/usuarios">
+              Gestionar personal
+            </button>
             <button type="button" class="btn-secundario" routerLink="/reporte">
               Reporte del día
             </button>

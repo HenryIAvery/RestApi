@@ -1,0 +1,127 @@
+<div class="mesas-wrap">
+  <header class="cabecera no-print">
+    <h1>Mesas y códigos QR</h1>
+    <p class="subtitulo">
+      Administra las mesas de Savia Migaja y genera códigos QR listos para descargar o imprimir.
+    </p>
+  </header>
+
+  @if (error()) {
+    <p class="alerta-error no-print" role="alert">{{ error() }}</p>
+  }
+
+  <div class="mesas-layout">
+    <!-- Formulario crear / editar mesa -->
+    <section class="card form-card no-print">
+      <h2>{{ editandoId() ? 'Editar mesa' : 'Nueva mesa' }}</h2>
+      <form (ngSubmit)="guardar()" class="mesa-form">
+        <label class="campo">
+          <span>Número de mesa</span>
+          <input
+            type="number"
+            name="numero"
+            min="1"
+            required
+            placeholder="Ej: 5"
+            [ngModel]="numero()"
+            (ngModelChange)="numero.set($event)"
+          />
+        </label>
+
+        <label class="campo">
+          <span>Capacidad (personas)</span>
+          <input
+            type="number"
+            name="capacidad"
+            min="1"
+            max="20"
+            required
+            [ngModel]="capacidad()"
+            (ngModelChange)="capacidad.set($event)"
+          />
+        </label>
+
+        <div class="form-acciones">
+          <button type="submit" [disabled]="guardando()">
+            {{ guardando() ? 'Guardando…' : editandoId() ? 'Guardar cambios' : '+ Crear mesa' }}
+          </button>
+          @if (editandoId()) {
+            <button type="button" class="btn-secundario" (click)="cancelarEdicion()">
+              Cancelar
+            </button>
+          }
+        </div>
+      </form>
+    </section>
+
+    <!-- Vista previa e impresión del QR -->
+    @if (mesaQr(); as m) {
+      <section class="card qr-panel area-imprimible">
+        <div class="qr-tarjeta">
+          <span class="qr-marca">Savia Migaja</span>
+          <span class="qr-submarca">Cocina de autor</span>
+
+          @if (cargandoQr()) {
+            <div class="qr-placeholder">Generando código QR…</div>
+          } @else if (qrUrl(); as src) {
+            <div class="qr-marco">
+              <img [src]="src" [alt]="'Código QR de la Mesa ' + m.numero" />
+            </div>
+          }
+
+          <strong class="qr-mesa-titulo">Mesa {{ m.numero }}</strong>
+          <p class="qr-indicacion">Escanea el código para ver la carta y enviar tu pedido.</p>
+        </div>
+
+        <div class="qr-acciones no-print">
+          <button type="button" [disabled]="!qrUrl()" (click)="descargarQr()">
+            Descargar PNG
+          </button>
+          <button
+            type="button"
+            class="btn-secundario"
+            [disabled]="!qrUrl()"
+            (click)="imprimirQr()"
+          >
+            Imprimir tarjeta
+          </button>
+          <a class="btn-link-menu" [routerLink]="['/menu']" [queryParams]="{ mesa: m.numero }">
+            Probar menú de mesa {{ m.numero }}
+          </a>
+          <button type="button" class="btn-peligro btn-sm" (click)="cerrarQr()">Cerrar</button>
+        </div>
+      </section>
+    }
+  </div>
+
+  <!-- Grilla de mesas -->
+  <section class="card lista-section no-print">
+    <div class="lista-head">
+      <h2>Mesas registradas ({{ mesasOrdenadas().length }})</h2>
+      <button type="button" class="btn-secundario btn-sm" [disabled]="cargando()" (click)="cargar()">
+        {{ cargando() ? 'Cargando…' : 'Recargar' }}
+      </button>
+    </div>
+
+    <div class="mesas-grid">
+      @for (m of mesasOrdenadas(); track m.id) {
+        <article class="mesa-item" [class.mesa-seleccionada]="mesaQr()?.id === m.id">
+          <div class="mesa-item-head">
+            <strong>Mesa {{ m.numero }}</strong>
+            <span class="cap-pill">{{ m.capacidad }} {{ m.capacidad === 1 ? 'persona' : 'personas' }}</span>
+          </div>
+
+          <div class="mesa-item-acciones">
+            <button type="button" class="btn-sm" (click)="verQr(m)">Ver QR</button>
+            <button type="button" class="btn-secundario btn-sm" (click)="editar(m)">Editar</button>
+            <button type="button" class="btn-peligro btn-sm" (click)="eliminar(m)">Eliminar</button>
+          </div>
+        </article>
+      } @empty {
+        <p class="vacio">
+          {{ cargando() ? 'Cargando mesas…' : 'Aún no hay mesas registradas.' }}
+        </p>
+      }
+    </div>
+  </section>
+</div>

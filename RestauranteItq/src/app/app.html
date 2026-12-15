@@ -1,43 +1,109 @@
 <header class="topbar">
-  <a class="marca" routerLink="/">Restaurante ITQ</a>
-
-  <nav class="nav-links">
-    <a routerLink="/carta" routerLinkActive="activo">Carta</a>
-    <a routerLink="/categorias" routerLinkActive="activo">Categorías</a>
-    <a routerLink="/pedido" routerLinkActive="activo" class="nav-carrito">
-      Pedido
-      @if (carrito.cantidad() > 0) {
-        <span class="carrito-badge">{{ carrito.cantidad() }}</span>
-      }
-    </a>
-    @if (auth.tieneRol('Administrador')) {
-      <a routerLink="/panel" routerLinkActive="activo">Panel</a>
-    }
-    @if (auth.tieneRol('Mesero', 'Administrador')) {
-      <a routerLink="/mesero" routerLinkActive="activo">Mesero</a>
-    }
-    @if (auth.tieneRol('Cocina', 'Administrador')) {
-      <a routerLink="/cocina" routerLinkActive="activo">Cocina</a>
-    }
-    @if (auth.tieneRol('Administrador')) {
-      <a routerLink="/admin/platos" routerLinkActive="activo">Administrar platos</a>
-      <a routerLink="/reporte" routerLinkActive="activo">Reporte</a>
-    }
-  </nav>
-
-  <div class="sesion-box">
-    @if (auth.usuario(); as u) {
-      <span class="usuario-info">
-        {{ u.nombre }}
-        <span class="rol-pill">{{ u.rol }}</span>
+  <div class="topbar-inner">
+    <a class="marca" routerLink="/" (click)="cerrarMenu()">
+      <span class="marca-icono" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+          <rect width="32" height="32" rx="8" fill="#1c1b1f" stroke="#35343b" stroke-width="1.4" />
+          <path
+            d="M16 6.5 C11.5 11, 10 16.5, 14 23 C15.2 24.8, 16 25.5, 16 25.5 C16 25.5, 16.8 24.8, 18 23 C22 16.5, 20.5 11, 16 6.5 Z"
+            stroke="#d2cfd8"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+          <path d="M16 9.5 L16 24" stroke="#7a1f34" stroke-width="1.5" stroke-linecap="round" />
+          <circle cx="16" cy="15.5" r="2.3" fill="#962842" />
+        </svg>
       </span>
-      <button type="button" class="btn-peligro btn-sm" (click)="salir()">Cerrar sesión</button>
-    } @else {
-      <button type="button" class="btn-sm" routerLink="/login">Iniciar sesión</button>
-    }
+      <span class="marca-texto">
+        <strong>Savia Migaja</strong>
+        <small>Cocina de autor</small>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="btn-hamburguesa btn-secundario"
+      [attr.aria-expanded]="menuAbierto()"
+      aria-label="Abrir menú de navegación"
+      (click)="alternarMenu()"
+    >
+      <span class="linea" [class.abierta]="menuAbierto()"></span>
+      <span class="linea" [class.abierta]="menuAbierto()"></span>
+      <span class="linea" [class.abierta]="menuAbierto()"></span>
+    </button>
+
+    <div class="topbar-panel" [class.abierto]="menuAbierto()">
+      <nav class="nav-links">
+        <a routerLink="/carta" routerLinkActive="activo" (click)="cerrarMenu()">Carta</a>
+        <a routerLink="/categorias" routerLinkActive="activo" (click)="cerrarMenu()">Categorías</a>
+        <a
+          routerLink="/pedido"
+          routerLinkActive="activo"
+          class="nav-carrito"
+          (click)="cerrarMenu()"
+        >
+          Pedido
+          @if (carrito.cantidad() > 0) {
+            <span class="carrito-badge">{{ carrito.cantidad() }}</span>
+          }
+        </a>
+        @if (auth.tieneRol('Administrador')) {
+          <a routerLink="/panel" routerLinkActive="activo" (click)="cerrarMenu()">Panel</a>
+        }
+        @if (auth.tieneRol('Mesero', 'Administrador')) {
+          <a routerLink="/mesero" routerLinkActive="activo" (click)="cerrarMenu()">Mesero</a>
+        }
+        @if (auth.tieneRol('Cocina', 'Administrador')) {
+          <a routerLink="/cocina" routerLinkActive="activo" (click)="cerrarMenu()">Cocina</a>
+        }
+        @if (auth.tieneRol('Administrador')) {
+          <a routerLink="/admin/platos" routerLinkActive="activo" (click)="cerrarMenu()">Platos</a>
+          <a routerLink="/admin/mesas" routerLinkActive="activo" (click)="cerrarMenu()">Mesas / QR</a>
+          <a routerLink="/admin/usuarios" routerLinkActive="activo" (click)="cerrarMenu()">Personal</a>
+          <a routerLink="/reporte" routerLinkActive="activo" (click)="cerrarMenu()">Reporte</a>
+        }
+      </nav>
+
+      <div class="sesion-box">
+        @if (auth.usuario(); as u) {
+          <span class="usuario-info">
+            {{ u.nombre }}
+            <span class="rol-pill">{{ u.rol }}</span>
+          </span>
+          <button type="button" class="btn-peligro btn-sm" (click)="salir()">Cerrar sesión</button>
+        } @else {
+          <button
+            type="button"
+            class="btn-secundario btn-sm"
+            routerLink="/login"
+            (click)="cerrarMenu()"
+          >
+            Personal
+          </button>
+        }
+      </div>
+    </div>
   </div>
 </header>
 
 <main class="contenido">
   <router-outlet />
 </main>
+
+<footer class="pie">
+  <div class="pie-inner">
+    <span class="pie-marca">Savia Migaja</span>
+    <span class="pie-lema">Pan artesanal, fuego lento y sabores de mesa</span>
+  </div>
+</footer>
+
+@if (toast.mensajes().length > 0) {
+  <div class="toast-stack" role="status" aria-live="polite">
+    @for (m of toast.mensajes(); track m.id) {
+      <div class="toast" [class]="'toast toast-' + m.tipo" (click)="toast.cerrar(m.id)">
+        <span>{{ m.texto }}</span>
+        <span class="toast-x" aria-hidden="true">×</span>
+      </div>
+    }
+  </div>
+}
