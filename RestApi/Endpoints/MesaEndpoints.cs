@@ -50,7 +50,7 @@ namespace RestApi.Endpoints
                 {
                     var mesa = await s.ObtenerAsync(id);            // 404 si no existe
 
-                    var destino = cfg["App:UrlMenu"]?.TrimEnd('/') ?? "http://localhost:4200/menu";
+                    var destino = cfg["App:UrlMenu"]?.TrimEnd('/') ?? "https://capable-dieffenbachia-85b40d.netlify.app/menu";
                     if (!string.IsNullOrWhiteSpace(urlMenu) &&
                         Uri.TryCreate(urlMenu, UriKind.Absolute, out var uri) &&
                         (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
